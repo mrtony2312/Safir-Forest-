@@ -3,6 +3,7 @@
 <channel>
 	<title>{{ $feedTitle }}</title>
 	<link>{{ url('/') }}</link>
+	<language>ro</language>
 	<description>{{ $feedDescription }}</description>
 	<lastBuildDate>{{ $updated }}</lastBuildDate>
 	@foreach ($items as $item)

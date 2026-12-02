@@ -52,8 +52,8 @@ class AdminContentTest extends TestCase
 
         $this->get(route('checkout.success', $order))
             ->assertOk()
-            ->assertSee('Grazie. Il tuo ordine è stato ricevuto.', false)
-            ->assertSee('Riepilogo ordine', false)
+            ->assertSee('Mulțumim. Comanda ta a fost înregistrată.', false)
+            ->assertSee('Rezumatul comenzii', false)
             ->assertSee('Pagamento personalizzato.', false)
             ->assertDontSee('alert(1)', false)
             ->assertDontSee('Nuovo Titolare', false)
@@ -72,7 +72,7 @@ class AdminContentTest extends TestCase
             ->assertSee('Nuovo Titolare', false)
             ->assertSee('RO49AAAA1B31007593840000', false);
 
-        $this->get('/metodi-di-pagamento')
+        $this->get('/metode-de-plata')
             ->assertOk()
             ->assertSee('Pagamento personalizzato.', false)
             ->assertSee('Nuovo Titolare', false);
@@ -90,7 +90,7 @@ class AdminContentTest extends TestCase
             ->delete(route('admin.bank.destroy'))
             ->assertRedirect(route('admin.edit'));
 
-        $this->get('/metodi-di-pagamento')
+        $this->get('/metode-de-plata')
             ->assertOk()
             ->assertDontSee('IT09Q3608105138217896017932', false)
             ->assertDontSee('Licari Alessia', false);
@@ -99,7 +99,7 @@ class AdminContentTest extends TestCase
 
         $this->get(route('checkout.success', $order))
             ->assertOk()
-            ->assertSee('Bonifico anticipato', false)
+            ->assertSee('Transfer bancar în avans', false)
             ->assertDontSee('IT09Q3608105138217896017932', false);
 
         $mail = (new OrderConfirmation($order))->render();

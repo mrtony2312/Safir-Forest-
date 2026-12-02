@@ -30,12 +30,12 @@ class MerchantCenterComplianceTest extends TestCase
         $response = $this->get(route('product', $product->slug));
 
         $response->assertOk();
-        $response->assertSee('Spedizione gratuita in tutta l’Italia', false);
-        $response->assertSee('1–2 giorni lavorativi', false);
-        $response->assertSee('2–4 giorni lavorativi', false);
+        $response->assertSee('Livrare gratuită în toată România', false);
+        $response->assertSee('1–2 zile lucrătoare', false);
+        $response->assertSee('2–4 zile lucrătoare', false);
         $response->assertDontSee('7–10 giorni', false);
-        $response->assertSee('IVA inclusa', false);
-        $response->assertSee('Reso entro 14 giorni', false);
+        $response->assertSee('TVA inclus', false);
+        $response->assertSee('Retur în 14 zile', false);
         $response->assertSee('schema.org/InStock', false);
         $response->assertSee('4006381333931', false);
         $response->assertSee('Pfeifer', false);
@@ -53,7 +53,7 @@ class MerchantCenterComplianceTest extends TestCase
 
         $this->get(route('product', $product->slug))
             ->assertOk()
-            ->assertSee('Esaurito', false)
+            ->assertSee('Epuizat', false)
             ->assertSee('schema.org/OutOfStock', false);
 
         $this->post(route('cart.add', $product))
@@ -65,24 +65,24 @@ class MerchantCenterComplianceTest extends TestCase
 
     public function test_payment_and_return_pages_match_the_checkout(): void
     {
-        $this->get('/metodi-di-pagamento')
+        $this->get('/metode-de-plata')
             ->assertOk()
-            ->assertSee('bonifico anticipato', false)
+            ->assertSee('transfer bancar în avans', false)
             ->assertDontSee('Licari Alessia', false)
             ->assertDontSee('IT09Q3608105138217896017932', false)
             ->assertDontSee('PPAYITR1XXX', false)
             ->assertDontSee('Carta di credito', false);
 
-        $this->get('/resi-e-rimborsi')
+        $this->get('/returnari-si-rambursari')
             ->assertOk()
-            ->assertSee('14 giorni', false)
-            ->assertSee('spese di restituzione sono a carico del cliente', false);
+            ->assertSee('14 zile', false)
+            ->assertSee('în sarcina clientului', false);
 
-        $this->get('/spedizione-e-consegna')
+        $this->get('/expediere-si-livrare')
             ->assertOk()
-            ->assertSee('1–2 giorni lavorativi', false)
-            ->assertSee('2–4 giorni lavorativi', false)
-            ->assertSee('gratuita in tutta l’Italia', false)
+            ->assertSee('1–2 zile lucrătoare', false)
+            ->assertSee('2–4 zile lucrătoare', false)
+            ->assertSee('gratuită în toată România', false)
             ->assertDontSee('7–10 giorni', false);
     }
 
@@ -112,12 +112,12 @@ class MerchantCenterComplianceTest extends TestCase
         $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
         $response->assertSee('<g:id>PC-'.$product->id.'</g:id>', false);
         $response->assertSee('<g:brand>MCZ</g:brand>', false);
-        $response->assertSee('<g:price>1200.00 EUR</g:price>', false);
+        $response->assertSee('<g:price>1200.00 RON</g:price>', false);
         $response->assertDontSee('<g:sale_price>', false);
         $response->assertDontSee('<g:identifier_exists>no</g:identifier_exists>', false);
         $response->assertSee('<g:google_product_category>2639</g:google_product_category>', false);
-        $response->assertSee('<g:country>IT</g:country>', false);
-        $response->assertSee('<g:price>0.00 EUR</g:price>', false);
+        $response->assertSee('<g:country>RO</g:country>', false);
+        $response->assertSee('<g:price>0.00 RON</g:price>', false);
         $response->assertSee('<g:min_handling_time>1</g:min_handling_time>', false);
         $response->assertSee('<g:max_handling_time>2</g:max_handling_time>', false);
         $response->assertSee('<g:min_transit_time>1</g:min_transit_time>', false);
@@ -128,7 +128,7 @@ class MerchantCenterComplianceTest extends TestCase
 
         $this->get(route('product', $product->slug))
             ->assertOk()
-            ->assertSee('Classe di efficienza energetica: A+', false)
+            ->assertSee('Clasa de eficiență energetică: A+', false)
             ->assertSee('EUEnergyEfficiencyCategoryA1Plus', false);
     }
 
@@ -169,8 +169,8 @@ class MerchantCenterComplianceTest extends TestCase
             ->assertOk()
             ->assertSee('images/logo-safir.png', false)
             ->assertDontSee('images/logo-rizzo.png', false)
-            ->assertSee('Le nostre politiche', false)
-            ->assertSee('/spedizione-e-consegna', false)
+            ->assertSee('Politicile noastre', false)
+            ->assertSee('/expediere-si-livrare', false)
             ->assertDontSee('Unsere Richtlinien', false)
             ->assertDontSee('Garanzia sul prezzo', false);
     }
@@ -186,10 +186,10 @@ class MerchantCenterComplianceTest extends TestCase
         $this->withSession(['cart' => [$product->id => 2]])
             ->get(route('checkout'))
             ->assertOk()
-            ->assertSee('Spedizione in Italia', false)
-            ->assertSee('Gratuita', false)
-            ->assertSee('Totale IVA inclusa', false)
-            ->assertSee('€160.00', false)
+            ->assertSee('Livrare în România', false)
+            ->assertSee('Gratuită', false)
+            ->assertSee('Total cu TVA inclus', false)
+            ->assertSee('lei 160.00', false)
             ->assertDontSee('coupon', false);
     }
 }

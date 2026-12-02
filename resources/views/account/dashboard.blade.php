@@ -46,7 +46,7 @@
 							<td>#{{ $order->reference }}</td>
 							<td>{{ $order->created_at->format('d.m.Y') }}</td>
 							<td>{{ $order->statusLabel() }}</td>
-							<td>{{ number_format($order->total, 2) }} &euro;</td>
+							<td>{{ number_format($order->total, 2) }} lei&nbsp;</td>
 						</tr>
 					@endforeach
 				</tbody>

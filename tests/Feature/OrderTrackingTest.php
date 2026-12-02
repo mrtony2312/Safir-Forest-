@@ -14,9 +14,9 @@ class OrderTrackingTest extends TestCase
     {
         $this->get(route('tracking-order'))
             ->assertOk()
-            ->assertSee('Traccia ordine', false)
-            ->assertSee('ID ordine', false)
-            ->assertSee('Traccia', false);
+            ->assertSee('Urmărește comanda', false)
+            ->assertSee('ID comandă', false)
+            ->assertSee('Urmărește', false);
     }
 
     public function test_tracking_finds_order_by_reference_and_email(): void
@@ -33,7 +33,7 @@ class OrderTrackingTest extends TestCase
             'email' => 'buyer@example.com',
         ]))
             ->assertOk()
-            ->assertSee('Ordine TRACK123', false)
+            ->assertSee('Comandă TRACK123', false)
             ->assertSee('buyer@example.com', false)
             ->assertSee((string) $order->reference, false);
     }
@@ -45,13 +45,13 @@ class OrderTrackingTest extends TestCase
             'email' => 'nobody@example.com',
         ]))
             ->assertOk()
-            ->assertSee('Nessun ordine', false);
+            ->assertSee('Nu s-a găsit nicio comandă', false);
     }
 
     public function test_contact_and_help_center_pages_render(): void
     {
-        $this->get(route('help-center'))->assertOk()->assertSee('Come possiamo aiutarti?', false);
-        $this->get(route('contact'))->assertOk()->assertSee('Contattaci', false);
-        $this->get(route('login'))->assertOk()->assertSee('Accedi', false);
+        $this->get(route('help-center'))->assertOk()->assertSee('Cum te putem ajuta?', false);
+        $this->get(route('contact'))->assertOk()->assertSee('Contactează-ne', false);
+        $this->get(route('login'))->assertOk()->assertSee('Autentificare', false);
     }
 }

@@ -21,9 +21,9 @@
 | {{ __('Prodotto') }} | {{ __('Quantità') }} | {{ __('Prezzo') }} |
 | :------ | :---: | ----: |
 @foreach($order->items as $item)
-| {{ $item->product_name }} | {{ $item->quantity }} | {{ number_format((float) $item->unit_price, 2, ',', '.') }} € |
+| {{ $item->product_name }} | {{ $item->quantity }} | {{ number_format((float) $item->unit_price, 2, ',', '.') }} lei |
 @endforeach
-| **{{ __('Totale') }}** |  | **{{ number_format((float) $order->total, 2, ',', '.') }} €** |
+| **{{ __('Totale') }}** |  | **{{ number_format((float) $order->total, 2, ',', '.') }} lei** |
 </x-mail::table>
 
 <x-mail::button :url="'mailto:'.$order->email" color="primary">

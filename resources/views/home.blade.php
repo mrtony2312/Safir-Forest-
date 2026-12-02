@@ -1,8 +1,7 @@
 @extends('layouts.app')
 
 @section('title', __('Pagina iniziale') . ' - Safir Forest')
-@section('meta_description', __('Pellet di legno, legna da ardere, bricchetti di legno e stufe a pellet. Acquista online
-    su Safir Forest, con consegna in Italia.'))
+@section('meta_description', 'Pelete de lemn, lemne de foc, brichete de lemn și sobe pe peleți. Cumpără online de la Safir Forest, cu livrare în România.')
 @section('body_class', 'home wp-singular page-template-default page wp-embed-responsive wp-theme-motta
     wp-child-theme-motta-child theme-motta woocommerce-no-js product-card-layout-4 product-card-mobile-show-atc no-sidebar
     motta-shape--round site-content-no-top-spacing site-content-no-bottom-spacing motta-navigation-bar-show
@@ -272,7 +271,7 @@
 
 
                                     <p class="elementor-icon-box-description">
-                                        {{ __('Spedizione gratuita in Italia') }} </p>
+                                        {{ __('Livrare gratuită în România') }} </p>
 
                                 </div>
 

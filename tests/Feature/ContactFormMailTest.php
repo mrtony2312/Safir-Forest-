@@ -63,7 +63,7 @@ class ContactFormMailTest extends TestCase
         ]);
 
         $mailable->assertHasSubject('Abbiamo ricevuto il tuo messaggio – Safir Forest');
-        $mailable->assertSeeInHtml('Grazie, Anna!');
+        $mailable->assertSeeInHtml('Mulțumim, Anna!');
         $mailable->assertSeeInHtml('Können Sie mich beraten?');
         $mailable->assertSeeInText('Safir Forest');
     }
@@ -78,7 +78,7 @@ class ContactFormMailTest extends TestCase
         ]);
 
         $mailable->assertHasSubject('[Contatto] Beratung');
-        $mailable->assertSeeInHtml('Nuova richiesta di contatto');
+        $mailable->assertSeeInHtml('Cerere de contact nouă');
         $mailable->assertSeeInHtml('anna@example.com');
         $mailable->assertSeeInHtml('Können Sie mich beraten?');
     }

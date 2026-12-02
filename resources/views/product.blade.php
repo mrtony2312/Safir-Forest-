@@ -37,7 +37,7 @@
 	<div class="product-info">
 		<span class="product-title">{{ $product->name }}</span>
 		<span class="product-price">
-		@if($product->isOnSale())<ins><span class="woocommerce-Price-amount amount"><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price,2) }}</span></ins> <del aria-hidden="true"><span class="woocommerce-Price-amount amount"><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->regular_price,2) }}</span></del>@else<span class="woocommerce-Price-amount amount"><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price,2) }}</span>@endif		</span>
+		@if($product->isOnSale())<ins><span class="woocommerce-Price-amount amount"><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->price,2) }}</span></ins> <del aria-hidden="true"><span class="woocommerce-Price-amount amount"><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->regular_price,2) }}</span></del>@else<span class="woocommerce-Price-amount amount"><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->price,2) }}</span>@endif		</span>
 	</div>
 	<div class="product-buttons">
 		
@@ -88,9 +88,9 @@
 	<div class="summary entry-summary">
 		<h1 class="product_title entry-title">{{ $product->name }}</h1><div class="product-meta-wrapper"><div class="meta meta-cat">{{ __('in') }} @if($product->category)<a href="{{ route('category', $product->category->slug) }}">{{ $product->category->name }}</a>@endif</div></div><div class="motta-price-stock variations-attribute-change"><p class="price">
 @if($product->isOnSale())
-<ins><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price, 2) }}</bdi></span></ins> <del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->regular_price, 2) }}</bdi></span></del><span class="price__save"><span class="text">{{ __('Risparmi:') }}</span><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->regular_price - $product->price, 2) }}</bdi></span></span>
+<ins><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->price, 2) }}</bdi></span></ins> <del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->regular_price, 2) }}</bdi></span></del><span class="price__save"><span class="text">{{ __('Risparmi:') }}</span><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->regular_price - $product->price, 2) }}</bdi></span></span>
 @else
-<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price, 2) }}</bdi></span>
+<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->price, 2) }}</bdi></span>
 @endif
 </p>
 <p class="stock {{ $product->in_stock ? 'in-stock' : 'out-of-stock' }}">{{ $product->in_stock ? __('Disponibile') : __('Esaurito') }}</p>
@@ -143,16 +143,16 @@
 <path d="M4.571 13.714h9.143v2.263h-9.143v-2.263z"></path>
 </svg></span>
 						
-																					<a href="{{ url('/spedizione-e-consegna/') }}" class="motta-icon-box-widget__text motta-button motta-button--text">{{ __('Spedizione gratuita in Italia') }}</a>
+																					<a href="{{ url('/expediere-si-livrare/') }}" class="motta-icon-box-widget__text motta-button motta-button--text">{{ __('Livrare gratuită în România') }}</a>
 													
-																					<a href="{{ url('/spedizione-e-consegna/') }}" class="motta-icon-box-widget__button motta-button motta-button--text">{{ __('Dettagli') }}</a>
+																					<a href="{{ url('/expediere-si-livrare/') }}" class="motta-icon-box-widget__button motta-button motta-button--text">{{ __('Dettagli') }}</a>
 																		</div>
 										<div class="motta-icon-box-widget__item">
 													<span class="motta-icon-box-widget__icon motta-svg-icon" ><svg viewbox="0 0 32 32">
 <path d="M25.531 2.286h-16.777l-4.183 8.8v18.629h25.143v-18.629l-4.183-8.8zM26.72 11.2h-8.206v-6.171h5.28l2.926 6.171zM10.491 5.029h5.28v6.171h-8.206l2.926-6.171zM7.314 26.971v-13.029h8.457v4.343h2.743v-4.343h8.457v13.029h-19.657z"></path>
 </svg></span>
 						
-																					<a href="{{ url('/resi-e-rimborsi/') }}" class="motta-icon-box-widget__text motta-button motta-button--text">{{ __('Reso entro 14 giorni') }}</a>
+																					<a href="{{ url('/returnari-si-rambursari/') }}" class="motta-icon-box-widget__text motta-button motta-button--text">{{ __('Reso entro 14 giorni') }}</a>
 													
 																					<a href="{{ url('/resi-e-rimborsi/') }}" class="motta-icon-box-widget__button motta-button motta-button--text">{{ __('Dettagli') }}</a>
 																		</div>

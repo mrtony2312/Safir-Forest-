@@ -1,10 +1,10 @@
 @extends('layouts.auth')
 
-@section('title', 'Accedi - Safir Forest')
+@section('title', __('Accedi') . ' - Safir Forest')
 
 @section('content')
 <div class="auth-card">
-	<h1 class="auth-card__title">Accedi</h1>
+	<h1 class="auth-card__title">{{ __('Accedi') }}</h1>
 
 	@if ($errors->any())
 		<div class="auth-alert auth-alert--error">
@@ -45,7 +45,7 @@
 			<a href="{{ route('login') }}" class="auth-link">Password dimenticata?</a>
 		</div>
 
-		<button type="submit" class="auth-submit">Accedi</button>
+		<button type="submit" class="auth-submit">{{ __('Accedi') }}</button>
 	</form>
 </div>
 

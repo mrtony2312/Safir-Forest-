@@ -8,10 +8,10 @@
 return [
 
     'market' => [
-        'language' => 'it',
-        'country' => 'IT',
-        'currency' => 'EUR',
-        'timezone' => 'Europe/Rome',
+        'language' => 'ro',
+        'country' => 'RO',
+        'currency' => 'RON',
+        'timezone' => 'Europe/Bucharest',
     ],
 
     /**
@@ -61,8 +61,8 @@ return [
     ],
 
     'shipping' => [
-        'country' => 'IT',
-        'service' => 'Spedizione gratuita in Italia',
+        'country' => 'RO',
+        'service' => 'Livrare gratuită în România',
         'price' => '0.00',
         'min_handling_time' => 1,
         'max_handling_time' => 2,
@@ -76,7 +76,7 @@ return [
     'returns' => [
         'days' => 14,
         'customer_pays_return_shipping' => true,
-        'applicable_country' => 'IT',
+        'applicable_country' => 'RO',
         'return_policy_category' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
         'return_method' => 'https://schema.org/ReturnByMail',
         'return_fees' => 'https://schema.org/ReturnFeesCustomerResponsibility',
@@ -85,10 +85,14 @@ return [
     'google_product_category' => [
         // Home & Garden > Household Appliances > Climate Control > Heaters
         'stufe-a-pellet' => '2639',
+        'sobe-pe-peleti' => '2639',
         // Home & Garden > Fireplace & Wood Stove Accessories > Firewood & Fuel
         'pellet-di-legno' => '625',
+        'peleti-din-lemn' => '625',
         'legna-da-ardere' => '625',
+        'lemn-de-foc' => '625',
         'bricchetti-di-legno' => '625',
+        'brichete-din-lemn' => '625',
         'default' => '625',
     ],
 

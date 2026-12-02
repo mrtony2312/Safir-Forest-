@@ -31,7 +31,7 @@
 					<div class="woocommerce-mini-cart-item__box">
 						<div class="woocommerce-mini-cart-item__data">
 							<a class="woocommerce-mini-cart-item__name" href="{{ route('product', $product->slug) }}">{{ $product->name }}</a>
-							<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price, 2) }}</bdi></span>
+							<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->price, 2) }}</bdi></span>
 							<div class="woocommerce-mini-cart-item__qty">
 								<div class="quantity cart-panel-qty" data-update-url="{{ route('cart.update', $product) }}">
 									<button type="button" class="qty-btn qty-btn--minus" aria-label="{{ __('Diminuisci quantità') }}">&minus;</button>
@@ -55,7 +55,7 @@
 	<div class="widget_shopping_cart_footer">
 		<p class="woocommerce-mini-cart__total total">
 			<strong>{{ __('Subtotale') }} ({{ $itemCount }} {{ $itemCount === 1 ? __('articolo') : __('articoli') }})</strong>
-			<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($total, 2) }}</bdi></span>
+			<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($total, 2) }}</bdi></span>
 		</p>
 		<p class="woocommerce-mini-cart__buttons buttons">
 			<a href="{{ route('checkout') }}" class="checkout wc-forward cart-panel-checkout">{{ __('Cassa') }}</a>

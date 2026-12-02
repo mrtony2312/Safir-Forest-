@@ -27,12 +27,12 @@ class CheckoutOrderTest extends TestCase
                 'email' => 'cliente@example.com',
                 'first_name' => 'Mario',
                 'last_name' => 'Rossi',
-                'country' => 'IT',
-                'address' => 'Via Roma 1',
-                'postal_code' => '10121',
-                'city' => 'Torino',
-                'state' => 'TO',
-                'phone' => '+393331112233',
+                'country' => 'RO',
+                'address' => 'Șoseaua Centurii',
+                'postal_code' => '077120',
+                'city' => 'Jilava',
+                'state' => 'IF',
+                'phone' => '+40722111222',
                 'payment_method' => 'bonifico',
             ]);
 
@@ -49,11 +49,11 @@ class CheckoutOrderTest extends TestCase
 
         $this->get(route('checkout.success', $order))
             ->assertOk()
-            ->assertSee('Grazie. Il tuo ordine è stato ricevuto.', false)
-            ->assertSee('Bonifico anticipato', false)
+            ->assertSee('Mulțumim. Comanda ta a fost înregistrată.', false)
+            ->assertSee('Transfer bancar în avans', false)
             ->assertSee('Paga direttamente sul nostro conto bancario.', false)
             ->assertSee('velocizzare la spedizione', false)
-            ->assertSee('copia del bonifico', false)
+            ->assertSee('ricevuta via WhatsApp', false)
             ->assertDontSee('Licari Alessia', false)
             ->assertDontSee('IT09Q3608105138217896017932', false)
             ->assertDontSee('PPAYITR1XXX', false);
@@ -83,7 +83,7 @@ class CheckoutOrderTest extends TestCase
             ->from(route('checkout'))
             ->post(route('checkout.store'), [
                 'payment_method' => 'bonifico',
-                'country' => 'IT',
+                'country' => 'RO',
             ])
             ->assertRedirect(route('checkout'))
             ->assertSessionHasErrors(['email', 'first_name', 'last_name', 'address', 'postal_code', 'city']);

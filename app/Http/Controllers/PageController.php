@@ -20,7 +20,7 @@ class PageController extends Controller
     {
         $page = $this->pages()[$slug] ?? abort(404);
 
-        if ($slug === 'metodi-di-pagamento') {
+        if ($slug === 'metode-de-plata') {
             $page['content'] = str_replace(
                 '<!--site-text:payment.exclusive-->',
                 '<p>'.__('Il pagamento sullo shop avviene esclusivamente tramite bonifico anticipato. Nessun altro metodo è disponibile al momento dell’ordine.').'</p>',

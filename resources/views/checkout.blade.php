@@ -52,7 +52,7 @@
 							<span class="ph-field__label">{{ __('Paese *') }}</span>
 							<select name="country" required autocomplete="country">
 								@foreach (config('billing.countries') as $code => $label)
-									<option value="{{ $code }}" {{ old('country', 'IT') === $code ? 'selected' : '' }}>{{ $label }}</option>
+									<option value="{{ $code }}" {{ old('country', 'RO') === $code ? 'selected' : '' }}>{{ $label }}</option>
 								@endforeach
 							</select>
 						</label>
@@ -165,17 +165,17 @@
 										<p class="ph-checkout__item-name">{{ $product->name }}</p>
 										<p class="ph-checkout__item-price">
 											@if($product->isOnSale())
-												<del>€{{ number_format($product->regular_price, 2) }}</del>
-												<span>€{{ number_format($product->price, 2) }}</span>
+												<del>lei {{ number_format($product->regular_price, 2) }}</del>
+												<span>lei {{ number_format($product->price, 2) }}</span>
 												@if($saved > 0)
-													<span class="ph-checkout__save">{{ __('Risparmi €') }}{{ number_format($saved, 2) }}</span>
+													<span class="ph-checkout__save">{{ __('Risparmi:') }} {{ number_format($saved, 2) }} lei</span>
 												@endif
 											@else
-												<span>€{{ number_format($product->price, 2) }}</span>
+												<span>lei {{ number_format($product->price, 2) }}</span>
 											@endif
 										</p>
 									</div>
-									<div class="ph-checkout__item-total">€{{ number_format($lineTotal, 2) }}</div>
+									<div class="ph-checkout__item-total">lei {{ number_format($lineTotal, 2) }}</div>
 								</li>
 							@endforeach
 						</ul>
@@ -183,15 +183,15 @@
 						<div class="ph-checkout__totals">
 							<div class="ph-checkout__total-row">
 								<span>{{ __('Subtotale') }}</span>
-								<span>€{{ number_format($total, 2) }}</span>
+								<span>lei {{ number_format($total, 2) }}</span>
 							</div>
 							<div class="ph-checkout__total-row">
-								<span>{{ __('Spedizione in Italia') }}</span>
+								<span>{{ __('Livrare în România') }}</span>
 								<span>{{ __('Gratuita') }}</span>
 							</div>
 							<div class="ph-checkout__total-row ph-checkout__total-row--grand">
 								<span>{{ __('Totale IVA inclusa') }}</span>
-								<span>€{{ number_format($total, 2) }}</span>
+								<span>lei {{ number_format($total, 2) }}</span>
 							</div>
 						</div>
 						@include('partials.purchase-terms')
@@ -202,7 +202,7 @@
 			<div class="ph-checkout__mobile-bar" aria-label="{{ __('Conferma ordine') }}">
 				<div class="ph-checkout__mobile-bar-total">
 					<span class="ph-checkout__mobile-bar-label">{{ __('Totale IVA inclusa') }}</span>
-					<span class="ph-checkout__mobile-bar-amount">€{{ number_format($total, 2) }}</span>
+					<span class="ph-checkout__mobile-bar-amount">lei {{ number_format($total, 2) }}</span>
 				</div>
 				<button type="submit" class="ph-checkout__submit" data-checkout-submit>
 					{{ __('Ordina') }}

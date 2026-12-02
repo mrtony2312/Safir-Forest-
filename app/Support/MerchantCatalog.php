@@ -71,26 +71,26 @@ class MerchantCatalog
     {
         $shipping = $this->shipping();
         $returns = $this->returns();
-        $currencyNote = 'Prezzo IVA inclusa.';
+        $currencyNote = 'Preț cu TVA inclus.';
 
         $shippingLine = $shipping['free']
-            ? 'Spedizione gratuita in tutta l’Italia.'
-            : 'Spedizione in '.$shipping['country'].'.';
+            ? 'Livrare gratuită în toată România.'
+            : 'Livrare în '.$shipping['country'].'.';
 
-        $handling = $shipping['handling_min'].'–'.$shipping['handling_max'].' giorni lavorativi';
-        $transit = $shipping['transit_min'].'–'.$shipping['transit_max'].' giorni lavorativi';
-        $total = $shipping['total_min'].'–'.$shipping['total_max'].' giorni lavorativi';
+        $handling = $shipping['handling_min'].'–'.$shipping['handling_max'].' zile lucrătoare';
+        $transit = $shipping['transit_min'].'–'.$shipping['transit_max'].' zile lucrătoare';
+        $total = $shipping['total_min'].'–'.$shipping['total_max'].' zile lucrătoare';
 
         $returnFees = $returns['customer_pays_return_shipping']
-            ? 'Le spese di reso sono a carico del cliente, salvo prodotto danneggiato o difettoso.'
-            : 'Reso secondo la politica del negozio.';
+            ? 'Costurile de retur sunt în sarcina clientului, cu excepția produsului deteriorat sau defect.'
+            : 'Retur conform politicii magazinului.';
 
         return trim(implode(' ', [
             $currencyNote,
             $shippingLine,
-            'Preparazione dell’ordine: '.$handling.'.',
-            'Spedizione: '.$transit.'.',
-            'Tempo totale di consegna: '.$total.'.',
+            'Pregătirea comenzii: '.$handling.'.',
+            'Expediere: '.$transit.'.',
+            'Timp total de livrare: '.$total.'.',
             $returnFees,
         ]));
     }

@@ -8,10 +8,10 @@
 	@endif
 	<p class="price">
 		@if($product->isOnSale())
-			<ins><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price, 2) }}</bdi></span></ins>
-			<del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->regular_price, 2) }}</bdi></span></del>
+			<ins><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->price, 2) }}</bdi></span></ins>
+			<del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->regular_price, 2) }}</bdi></span></del>
 		@else
-			<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price, 2) }}</bdi></span>
+			<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->price, 2) }}</bdi></span>
 		@endif
 	</p>
 	<div class="woocommerce-product-details__short-description">

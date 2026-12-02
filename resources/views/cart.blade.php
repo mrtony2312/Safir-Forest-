@@ -51,11 +51,11 @@
 								<a href="{{ route('product', $product->slug) }}">{{ $product->name }}</a>
 							</td>
 							<td class="product-price" data-title="{{ __('Prezzo') }}">
-								<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price, 2) }}</bdi></span>
+								<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($product->price, 2) }}</bdi></span>
 							</td>
 							<td class="product-quantity" data-title="{{ __('Quantità') }}">{{ $qty }}</td>
 							<td class="product-subtotal" data-title="{{ __('Subtotale') }}">
-								<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($lineTotal, 2) }}</bdi></span>
+								<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($lineTotal, 2) }}</bdi></span>
 							</td>
 						</tr>
 					@endforeach
@@ -70,11 +70,11 @@
 						<tbody>
 							<tr class="shipping">
 								<th>{{ __('Spedizione') }}</th>
-								<td>{{ __('Gratuita in Italia') }} <span class="woocommerce-Price-amount amount"><bdi>0,00&nbsp;€</bdi></span></td>
+								<td>{{ __('Gratuită în România') }} <span class="woocommerce-Price-amount amount"><bdi>0,00&nbsp;lei</bdi></span></td>
 							</tr>
 							<tr class="order-total">
 								<th>{{ __('Totale (IVA inclusa)') }}</th>
-								<td><strong><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($total, 2) }}</bdi></span></strong></td>
+								<td><strong><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">lei&nbsp;</span>{{ number_format($total, 2) }}</bdi></span></strong></td>
 							</tr>
 						</tbody>
 					</table>

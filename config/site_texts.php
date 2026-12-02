@@ -3,7 +3,7 @@
 return [
 
     'locales' => [
-        'it' => 'Italiano',
+        'it' => 'Română',
     ],
 
     'fallback' => 'it',

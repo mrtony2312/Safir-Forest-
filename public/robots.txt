@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://rizzochristian.com/sitemap.xml
+Sitemap: https://safirforest.fr/sitemap.xml

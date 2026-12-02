@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" prefix="og: https://ogp.me/ns#">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" prefix="og: https://ogp.me/ns#">
 
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,7 @@
     <meta name="description" content="@yield('meta_description', 'Safir Forest – pellet di legno, legna da ardere, bricchetti di legno e stufe a pellet.')" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />
     <link rel="canonical" href="{{ url()->current() }}" />
-    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale" content="{{ app()->getLocale() }}_{{ strtoupper(app()->getLocale()) }}" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="@yield('title', 'Safir Forest')" />
     <meta property="og:description" content="@yield('meta_description', 'Safir Forest')" />
@@ -57,7 +57,7 @@
                     "@@id": "{{ url('/#website') }}",
                     "url": "{{ url('/') }}",
                     "name": "Safir Forest",
-                    "inLanguage": "it",
+                    "inLanguage": "{{ app()->getLocale() }}",
                     "publisher": { "@@id": "{{ url('/#organization') }}" }
                 }
             ]
@@ -3123,7 +3123,7 @@ href='/wp-content/plugins/elementor/assets/css/widget-divider.min.css?ver=4.1.1'
             }
         },
         "facebook_sdk": {
-            "lang": "it_IT",
+            "lang": "ro_RO",
             "app_id": ""
         },
         "lottie": {

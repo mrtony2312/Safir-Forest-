@@ -25,8 +25,8 @@ class CatalogCategoryFilterTest extends TestCase
         ]));
 
         $response->assertOk();
-        $response->assertSee('Affina per', false);
-        $response->assertSee('Legna da ardere', false);
+        $response->assertSee('Rafinează după', false);
+        $response->assertSee('Lemne de foc', false);
         $response->assertSee('page-header__image', false);
         $response->assertSee('categoria-prodotto/pellet-di-legno', false);
         $response->assertSee('price_range', false);

@@ -41,7 +41,7 @@
 						</div>
 						<p>{{ __('E-mail:') }} {{ $order->email }}</p>
 						<p>{{ __('Data:') }} {{ $order->created_at?->format('d.m.Y H:i') }}</p>
-						<p>{{ __('Totale:') }} €{{ number_format((float) $order->total, 2) }}</p>
+						<p>{{ __('Totale:') }} lei {{ number_format((float) $order->total, 2) }}</p>
 						@if($order->isBankTransfer() && $order->status === 'pending')
 							<div class="ph-order-received__instructions">
 								@include('partials.bank-transfer-instructions')
@@ -53,7 +53,7 @@
 									<li>
 										<span>{{ $item->product_name ?: ($item->product?->name ?? __('Prodotto')) }}</span>
 										<span>× {{ $item->quantity }}</span>
-										<span>€{{ number_format((float) $item->unit_price, 2) }}</span>
+										<span>lei {{ number_format((float) $item->unit_price, 2) }}</span>
 									</li>
 								@endforeach
 							</ul>

@@ -19,7 +19,7 @@ class MerchantSsotTest extends TestCase
         $shipping = $catalog->shipping();
         $returns = $catalog->returns();
 
-        $this->assertSame('IT', $shipping['country']);
+        $this->assertSame('RO', $shipping['country']);
         $this->assertSame('0.00', $shipping['price']);
         $this->assertSame(1, $shipping['handling_min']);
         $this->assertSame(2, $shipping['handling_max']);
@@ -113,8 +113,8 @@ class MerchantSsotTest extends TestCase
 
         $this->get(route('product', $product->slug))
             ->assertOk()
-            ->assertSee('1–2 giorni lavorativi', false)
-            ->assertSee('2–4 giorni lavorativi', false);
+            ->assertSee('1–2 zile lucrătoare', false)
+            ->assertSee('2–4 zile lucrătoare', false);
     }
 
     public function test_product_page_does_not_show_fake_zero_ratings(): void

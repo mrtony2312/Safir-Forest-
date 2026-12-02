@@ -43,18 +43,18 @@
 					@foreach ($order->items as $item)
 						<tr>
 							<td class="product-name">{{ $item->product_name }} <strong class="product-quantity">×&nbsp;{{ $item->quantity }}</strong></td>
-							<td class="product-total">€{{ number_format($item->unit_price * $item->quantity, 2) }}</td>
+							<td class="product-total">lei {{ number_format($item->unit_price * $item->quantity, 2) }}</td>
 						</tr>
 					@endforeach
 				</tbody>
 				<tfoot>
 					<tr>
 						<th>{{ __('Subtotale:') }}</th>
-						<td>€{{ number_format($order->total, 2) }}</td>
+						<td>lei {{ number_format($order->total, 2) }}</td>
 					</tr>
 					<tr>
 						<th>{{ __('Totale:') }}</th>
-						<td><strong>€{{ number_format($order->total, 2) }}</strong></td>
+						<td><strong>lei {{ number_format($order->total, 2) }}</strong></td>
 					</tr>
 					<tr>
 						<th>{{ __('Metodo di pagamento:') }}</th>

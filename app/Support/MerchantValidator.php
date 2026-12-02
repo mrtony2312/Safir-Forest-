@@ -66,7 +66,7 @@ class MerchantValidator
         $product = $listing->product;
 
         if ($product->price === null || (float) $product->price <= 0) {
-            $issues[] = $this->issue($listing, 'price', (string) $product->price, '> 0', 'CRITICAL', 'Missing or invalid price.', 'Set a real selling price in EUR.');
+            $issues[] = $this->issue($listing, 'price', (string) $product->price, '> 0', 'CRITICAL', 'Missing or invalid price.', 'Set a real selling price in RON.');
         }
 
         if ($listing->imageUrl() === null) {
@@ -90,7 +90,7 @@ class MerchantValidator
             );
         }
 
-        if ($product->category?->slug === 'stufe-a-pellet' && $listing->brand() === null) {
+        if (in_array($product->category?->slug, ['stufe-a-pellet', 'sobe-pe-peleti'], true) && $listing->brand() === null) {
             $issues[] = $this->issue(
                 $listing,
                 'brand',
@@ -153,16 +153,16 @@ class MerchantValidator
         }
 
         $currency = $listing->currency();
-        if ($currency !== 'EUR') {
-            $issues[] = $this->issue($listing, 'currency', $currency, 'EUR for IT market', 'IMPORTANT', 'Unexpected currency for IT market.', 'Use EUR for the Italian Merchant market.');
+        if ($currency !== 'RON') {
+            $issues[] = $this->issue($listing, 'currency', $currency, 'RON for the Romanian leu', 'IMPORTANT', 'Unexpected currency.', 'Use RON, the currency of Romania.');
         }
 
         if ($listing->imageUrl() && ! str_starts_with((string) $listing->imageUrl(), 'https://')) {
-            $issues[] = $this->issue($listing, 'image_link', (string) $listing->imageUrl(), 'https absolute URL', 'CRITICAL', 'Image URL is not HTTPS absolute.', 'Serve images over https://rizzochristian.com.');
+            $issues[] = $this->issue($listing, 'image_link', (string) $listing->imageUrl(), 'https absolute URL', 'CRITICAL', 'Image URL is not HTTPS absolute.', 'Serve images over https://safirforest.fr.');
         }
 
         if (! str_starts_with($listing->link(), 'https://')) {
-            $issues[] = $this->issue($listing, 'link', $listing->link(), 'https absolute URL', 'CRITICAL', 'Product link is not HTTPS absolute.', 'Set APP_URL to https://rizzochristian.com.');
+            $issues[] = $this->issue($listing, 'link', $listing->link(), 'https absolute URL', 'CRITICAL', 'Product link is not HTTPS absolute.', 'Set APP_URL to https://safirforest.fr.');
         }
 
         return $issues;

@@ -40,7 +40,7 @@
 			<a href="#" class="remove-filtered" data-filter-remove="price_range" data-value="{{ $range }}">{{ __('Prezzo:') }} {{ $rangeLabels[$range] ?? $range }} <span aria-hidden="true">×</span></a>
 		@endforeach
 		@if(($minPrice !== null && $minPrice !== '') || ($maxPrice !== null && $maxPrice !== ''))
-			<a href="#" class="remove-filtered" data-filter-remove="price_custom">{{ __('Prezzo:') }} €{{ $minPrice !== null && $minPrice !== '' ? number_format((float) $minPrice, 2) : '0.00' }} - €{{ $maxPrice !== null && $maxPrice !== '' ? number_format((float) $maxPrice, 2) : '…' }} <span aria-hidden="true">×</span></a>
+			<a href="#" class="remove-filtered" data-filter-remove="price_custom">{{ __('Prezzo:') }} lei {{ $minPrice !== null && $minPrice !== '' ? number_format((float) $minPrice, 2) : '0.00' }} - lei {{ $maxPrice !== null && $maxPrice !== '' ? number_format((float) $maxPrice, 2) : '…' }} <span aria-hidden="true">×</span></a>
 		@endif
 	</div>
 </div>
