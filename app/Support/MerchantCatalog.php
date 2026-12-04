@@ -60,7 +60,7 @@ class MerchantCatalog
     }
 
     /**
-     * @return array{days: int, customer_pays_return_shipping: bool, applicable_country: string, return_policy_category: string, return_method: string, return_fees: string}
+     * @return array{days: int|null, refunds_only_defective: bool, exchanges: bool, customer_pays_return_shipping: bool, applicable_country: string, return_policy_category: string, return_method: string, return_fees: string}
      */
     public function returns(): array
     {
@@ -81,9 +81,7 @@ class MerchantCatalog
         $transit = $shipping['transit_min'].'–'.$shipping['transit_max'].' zile lucrătoare';
         $total = $shipping['total_min'].'–'.$shipping['total_max'].' zile lucrătoare';
 
-        $returnFees = $returns['customer_pays_return_shipping']
-            ? 'Costurile de retur sunt în sarcina clientului, cu excepția produsului deteriorat sau defect.'
-            : 'Retur conform politicii magazinului.';
+        $returnFees = 'Rambursarea se face numai pentru produsele defecte sau deteriorate. Schimburile nu sunt acceptate.';
 
         return trim(implode(' ', [
             $currencyNote,

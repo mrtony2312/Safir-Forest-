@@ -81,7 +81,7 @@
 			<div class="products-filter__filter-control filter-control">
 				@php($selectedRanges = (array) request('price_range', []))
 				<ul class="products-filter__options products-filter--ranges products-filter--checkboxes filter-ranges">
-					@foreach(['0-100' => __('0 - €100.00'), '100-200' => __('€100.00 - €200.00'), '250-' => __('€250.00+')] as $rangeValue => $rangeLabel)
+					@foreach(['0-534' => __('0 - 534,00 lei'), '534-1068' => __('534,00 lei - 1.068,00 lei'), '1335-' => __('1.335,00 lei+')] as $rangeValue => $rangeLabel)
 					@php($isChecked = in_array($rangeValue, $selectedRanges, true))
 					<li class="products-filter__option filter-ranges__item filter-checkboxes-item {{ $isChecked ? 'selected' : '' }}" data-filter-checkbox>
 						<input type="checkbox" name="price_range[]" value="{{ $rangeValue }}" {{ $isChecked ? 'checked' : '' }}>

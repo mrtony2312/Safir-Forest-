@@ -31,11 +31,12 @@ class MerchantCenterComplianceTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Livrare gratuită în toată România', false);
-        $response->assertSee('1–2 zile lucrătoare', false);
-        $response->assertSee('2–4 zile lucrătoare', false);
+        $response->assertSee('1–3 zile lucrătoare', false);
+        $response->assertSee('2–3 zile lucrătoare', false);
+        $response->assertSee('3–6 zile lucrătoare', false);
         $response->assertDontSee('7–10 giorni', false);
         $response->assertSee('TVA inclus', false);
-        $response->assertSee('Retur în 14 zile', false);
+        $response->assertSee('Rambursare doar pentru produse defecte', false);
         $response->assertSee('schema.org/InStock', false);
         $response->assertSee('4006381333931', false);
         $response->assertSee('Pfeifer', false);
@@ -75,13 +76,14 @@ class MerchantCenterComplianceTest extends TestCase
 
         $this->get('/returnari-si-rambursari')
             ->assertOk()
-            ->assertSee('14 zile', false)
-            ->assertSee('în sarcina clientului', false);
+            ->assertSee('produsele defecte', false)
+            ->assertSee('Schimburile nu sunt acceptate', false);
 
         $this->get('/expediere-si-livrare')
             ->assertOk()
-            ->assertSee('1–2 zile lucrătoare', false)
-            ->assertSee('2–4 zile lucrătoare', false)
+            ->assertSee('1–3 zile lucrătoare', false)
+            ->assertSee('2–3 zile lucrătoare', false)
+            ->assertSee('3–6 zile lucrătoare', false)
             ->assertSee('gratuită în toată România', false)
             ->assertDontSee('7–10 giorni', false);
     }
@@ -119,9 +121,9 @@ class MerchantCenterComplianceTest extends TestCase
         $response->assertSee('<g:country>RO</g:country>', false);
         $response->assertSee('<g:price>0.00 RON</g:price>', false);
         $response->assertSee('<g:min_handling_time>1</g:min_handling_time>', false);
-        $response->assertSee('<g:max_handling_time>2</g:max_handling_time>', false);
-        $response->assertSee('<g:min_transit_time>1</g:min_transit_time>', false);
-        $response->assertSee('<g:max_transit_time>2</g:max_transit_time>', false);
+        $response->assertSee('<g:max_handling_time>3</g:max_handling_time>', false);
+        $response->assertSee('<g:min_transit_time>2</g:min_transit_time>', false);
+        $response->assertSee('<g:max_transit_time>3</g:max_transit_time>', false);
         $response->assertSee('<g:energy_efficiency_class>A+</g:energy_efficiency_class>', false);
         $response->assertDontSee('<g:mpn>', false);
         $response->assertDontSee('<g:brand>Rizzo Christian</g:brand>', false);

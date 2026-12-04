@@ -263,14 +263,19 @@ class MerchantListing
     {
         $returns = app(MerchantCatalog::class)->returns();
 
-        return [
+        $policy = [
             '@type' => 'MerchantReturnPolicy',
             'applicableCountry' => $returns['applicable_country'],
             'returnPolicyCategory' => $returns['return_policy_category'],
-            'merchantReturnDays' => $returns['days'],
-            'returnMethod' => $returns['return_method'],
-            'returnFees' => $returns['return_fees'],
         ];
+
+        if ($returns['return_policy_category'] !== 'https://schema.org/MerchantReturnNotPermitted') {
+            $policy['merchantReturnDays'] = $returns['days'];
+            $policy['returnMethod'] = $returns['return_method'];
+            $policy['returnFees'] = $returns['return_fees'];
+        }
+
+        return $policy;
     }
 
     /**
