@@ -51,9 +51,9 @@ class CheckoutOrderTest extends TestCase
             ->assertOk()
             ->assertSee('Mulțumim. Comanda ta a fost înregistrată.', false)
             ->assertSee('Transfer bancar în avans', false)
-            ->assertSee('Paga direttamente sul nostro conto bancario.', false)
-            ->assertSee('velocizzare la spedizione', false)
-            ->assertSee('ricevuta via WhatsApp', false)
+            ->assertSee('Plata se face numai prin transfer bancar în avans, în lei (RON).', false)
+            ->assertDontSee('Paga direttamente sul nostro conto bancario.', false)
+            ->assertDontSee('ricevuta via WhatsApp', false)
             ->assertDontSee('Licari Alessia', false)
             ->assertDontSee('IT09Q3608105138217896017932', false)
             ->assertDontSee('PPAYITR1XXX', false);

@@ -36,7 +36,8 @@ class MerchantCenterComplianceTest extends TestCase
         $response->assertSee('3–6 zile lucrătoare', false);
         $response->assertDontSee('7–10 giorni', false);
         $response->assertSee('TVA inclus', false);
-        $response->assertSee('Rambursare doar pentru produse defecte', false);
+        $response->assertSee('Retragere în 14 zile de la livrare', false);
+        $response->assertDontSee('Rambursare doar pentru produse defecte', false);
         $response->assertSee('schema.org/InStock', false);
         $response->assertSee('4006381333931', false);
         $response->assertSee('Pfeifer', false);
@@ -76,8 +77,19 @@ class MerchantCenterComplianceTest extends TestCase
 
         $this->get('/returnari-si-rambursari')
             ->assertOk()
-            ->assertSee('produsele defecte', false)
-            ->assertSee('Schimburile nu sunt acceptate', false);
+            ->assertSee('14 zile de la ziua în care primește bunurile', false)
+            ->assertSee('Șoseaua Centurii, Jilava', false)
+            ->assertSee('+40 758 277 399', false)
+            ->assertSee('Schimburile nu sunt acceptate', false)
+            ->assertDontSee('numai pentru produsele defecte', false);
+
+        $this->get('/termeni-si-conditii')
+            ->assertOk()
+            ->assertSee('lei românești (RON)', false)
+            ->assertSee('este româna', false)
+            ->assertDontSee('în euro', false)
+            ->assertDontSee('Tribunalul din Cuneo', false)
+            ->assertDontSee('este italiana', false);
 
         $this->get('/expediere-si-livrare')
             ->assertOk()
@@ -169,8 +181,12 @@ class MerchantCenterComplianceTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
+            ->assertSee('+40 758 277 399', false)
+            ->assertSee('tel:+40758277399', false)
             ->assertSee('images/logo-safir.png', false)
             ->assertDontSee('images/logo-rizzo.png', false)
+            ->assertDontSee('images/payments/visa.png', false)
+            ->assertDontSee('images/payments/paypal.svg', false)
             ->assertSee('Politicile noastre', false)
             ->assertSee('/expediere-si-livrare', false)
             ->assertDontSee('Unsere Richtlinien', false)

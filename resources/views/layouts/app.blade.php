@@ -50,7 +50,8 @@
                         "addressLocality": "Jilava",
                         "addressRegion": "Ilfov",
                         "addressCountry": "RO"
-                    }
+                    },
+                    "telephone": "+40758277399"
                 },
                 {
                     "@@type": "WebSite",
@@ -1733,6 +1734,13 @@
                                                     <span style="font-weight:600;">{{ __('Nr. Reg. Com.:') }}</span>
                                                     J23/1303/2016
                                                 </div>
+                                                <div>
+                                                    <span style="font-weight:600;">Telefon:</span>
+                                                    <a href="tel:+40758277399">+40 758 277 399</a>
+                                                    ·
+                                                    <a href="{{ route('contact') }}">{{ __('Contattaci') }}</a>.
+                                                    Plata: numai transfer bancar în avans.
+                                                </div>
 
                                             </div>
 
@@ -1905,60 +1913,6 @@
                                         <div class="elementor-divider">
                                             <span class="elementor-divider-separator">
                                             </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <style>
-                        .rizzo-payment-logos {
-                            display: flex;
-                            flex-wrap: wrap;
-                            align-items: center;
-                            justify-content: flex-end;
-                            gap: 12px;
-                        }
-
-                        .rizzo-payment-logos img {
-                            height: 16px;
-                            width: auto;
-                            max-width: 100%;
-                            object-fit: contain;
-                        }
-
-                        @media (max-width: 767px) {
-                            .rizzo-payment-logos {
-                                justify-content: center;
-                                gap: 10px;
-                            }
-
-                            .rizzo-payment-logos img {
-                                height: 22px;
-                            }
-                        }
-                    </style>
-                    <section
-                        class="elementor-section elementor-top-section elementor-element elementor-element-309ecfe9 elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default motta-responsive-column motta-tablet-column--default motta-responsive-column motta-mobile-column--default"
-                        data-id="309ecfe9" data-element_type="section" data-e-type="section">
-                        <div class="elementor-container elementor-column-gap-default">
-                            <div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-601148ea"
-                                data-id="601148ea" data-element_type="column" data-e-type="column">
-                                <div class="elementor-widget-wrap elementor-element-populated">
-                                    <div class="elementor-element elementor-widget elementor-widget-html"
-                                        data-element_type="widget" data-widget_type="html.default">
-                                        <div class="elementor-widget-container">
-                                            <div class="rizzo-payment-logos">
-                                                <img src="{{ asset('images/payments/visa.png') }}" alt="Visa">
-                                                <img src="{{ asset('images/payments/mastercard.png') }}"
-                                                    alt="Mastercard">
-                                                <img src="{{ asset('images/payments/paypal.svg') }}" alt="PayPal">
-                                                <img src="{{ asset('images/payments/satispay.webp') }}"
-                                                    alt="Satispay">
-                                                <img src="{{ asset('images/payments/scalapay.png') }}"
-                                                    alt="Scalapay">
-                                                <img src="{{ asset('images/payments/klarna.png') }}" alt="Klarna">
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -2165,6 +2119,13 @@
                                                     ·
                                                     <span style="font-weight:600;">{{ __('Nr. Reg. Com.:') }}</span>
                                                     J23/1303/2016
+                                                </div>
+                                                <div>
+                                                    <span style="font-weight:600;">Telefon:</span>
+                                                    <a href="tel:+40758277399">+40 758 277 399</a>
+                                                    ·
+                                                    <a href="{{ route('contact') }}">{{ __('Contattaci') }}</a>.
+                                                    Plata: numai transfer bancar în avans.
                                                 </div>
 
                                             </div>

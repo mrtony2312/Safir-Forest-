@@ -45,7 +45,7 @@ return [
     ],
 
     'defaults' => [
-        'bank.message_html' => '<p>Paga direttamente sul nostro conto bancario. L\'ordine verrà spedito solo dopo la ricezione del pagamento.</p><p>Dopo aver effettuato il bonifico, puoi inviarci la ricevuta via WhatsApp per velocizzare la spedizione.</p>',
+        'bank.message_html' => '<p>Plata se face numai prin transfer bancar în avans, în lei (RON). Comanda este expediată după primirea plății. Nu acceptăm cardul, PayPal sau alte metode.</p>',
         'bank.show_on_confirmation' => '0',
         'bank.holder' => '',
         'bank.iban' => '',

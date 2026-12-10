@@ -27,7 +27,9 @@ class MerchantSsotTest extends TestCase
         $this->assertSame(3, $shipping['transit_max']);
         $this->assertSame(3, $shipping['total_min']);
         $this->assertSame(6, $shipping['total_max']);
-        $this->assertTrue($returns['refunds_only_defective']);
+        $this->assertFalse($returns['refunds_only_defective']);
+        $this->assertSame(14, $returns['days']);
+        $this->assertTrue($returns['customer_pays_return_shipping']);
         $this->assertFalse($returns['exchanges']);
 
         $category = Category::factory()->create(['slug' => 'pellet-di-legno']);
@@ -57,10 +59,10 @@ class MerchantSsotTest extends TestCase
             $schema['offers']['shippingDetails']['deliveryTime']['handlingTime']['minValue']
         );
         $this->assertSame(
-            'https://schema.org/MerchantReturnNotPermitted',
+            'https://schema.org/MerchantReturnFiniteReturnWindow',
             $schema['offers']['hasMerchantReturnPolicy']['returnPolicyCategory']
         );
-        $this->assertArrayNotHasKey('merchantReturnDays', $schema['offers']['hasMerchantReturnPolicy']);
+        $this->assertSame(14, $schema['offers']['hasMerchantReturnPolicy']['merchantReturnDays']);
         $this->assertArrayNotHasKey('priceValidUntil', $schema['offers']);
     }
 

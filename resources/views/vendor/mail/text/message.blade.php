@@ -23,6 +23,7 @@
         <x-mail::footer>
             Safir Forest · SAFIR FOREST TRANS SRL
             Șoseaua Centurii, Jilava, Ilfov, 077120, România
+            Telefon: +40 758 277 399
             CUI 35873873 · RO35873873 · J23/1303/2016
             © {{ date('Y') }} SAFIR FOREST TRANS SRL. Tutti i diritti riservati.
         </x-mail::footer>

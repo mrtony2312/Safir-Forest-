@@ -81,7 +81,9 @@ class MerchantCatalog
         $transit = $shipping['transit_min'].'–'.$shipping['transit_max'].' zile lucrătoare';
         $total = $shipping['total_min'].'–'.$shipping['total_max'].' zile lucrătoare';
 
-        $returnFees = 'Rambursarea se face numai pentru produsele defecte sau deteriorate. Schimburile nu sunt acceptate.';
+        $returnFees = $returns['refunds_only_defective']
+            ? 'Rambursarea se face numai pentru produsele defecte sau deteriorate. Schimburile nu sunt acceptate.'
+            : 'Retragere în '.$returns['days'].' zile de la livrare. Costul returului este în sarcina clientului, cu excepția produsului defect sau deteriorat. Fără taxă de restocare. Schimburile nu sunt acceptate.';
 
         return trim(implode(' ', [
             $currencyNote,

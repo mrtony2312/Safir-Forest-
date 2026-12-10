@@ -74,14 +74,14 @@ return [
     ],
 
     'returns' => [
-        'days' => null,
-        'refunds_only_defective' => true,
+        'days' => 14,
+        'refunds_only_defective' => false,
         'exchanges' => false,
-        'customer_pays_return_shipping' => false,
+        'customer_pays_return_shipping' => true,
         'applicable_country' => 'RO',
-        'return_policy_category' => 'https://schema.org/MerchantReturnNotPermitted',
+        'return_policy_category' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
         'return_method' => 'https://schema.org/ReturnByMail',
-        'return_fees' => 'https://schema.org/FreeReturn',
+        'return_fees' => 'https://schema.org/ReturnFeesCustomerResponsibility',
     ],
 
     'google_product_category' => [

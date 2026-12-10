@@ -136,9 +136,9 @@
 
 						<p class="ph-checkout__legal">
 							{{ __('Continuando, accetti i nostri') }}
-							<a href="{{ url('/termini-e-condizioni') }}">{{ __('Termini e condizioni') }}</a>
+							<a href="{{ url('/termeni-si-conditii') }}">{{ __('Termini e condizioni') }}</a>
 							{{ __('e l’') }}
-							<a href="{{ url('/privacy') }}">{{ __('Informativa sulla privacy') }}</a>.
+							<a href="{{ url('/confidentialitate') }}">{{ __('Informativa sulla privacy') }}</a>.
 						</p>
 
 						<button type="submit" class="ph-checkout__submit ph-checkout__submit--desktop" data-checkout-submit>

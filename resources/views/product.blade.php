@@ -154,7 +154,7 @@
 						
 																					<a href="{{ url('/returnari-si-rambursari/') }}" class="motta-icon-box-widget__text motta-button motta-button--text">{{ __('Reso entro 14 giorni') }}</a>
 													
-																					<a href="{{ url('/resi-e-rimborsi/') }}" class="motta-icon-box-widget__button motta-button motta-button--text">{{ __('Dettagli') }}</a>
+																					<a href="{{ url('/returnari-si-rambursari') }}" class="motta-icon-box-widget__button motta-button motta-button--text">{{ __('Dettagli') }}</a>
 																		</div>
 					</div></section></div>	</div>
 
