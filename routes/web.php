@@ -30,6 +30,9 @@ Route::delete('carrello/remove/{product}', [CartController::class, 'remove'])->n
 Route::get('cassa', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('cassa', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('ordine-confermato/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+Route::post('ordine-confermato/{order}/dovada', [CheckoutController::class, 'submitProof'])
+    ->middleware('throttle:5,1')
+    ->name('checkout.proof');
 
 Route::get('login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('login', [AuthController::class, 'login']);
@@ -56,7 +59,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 Route::get('centro-assistenza', fn () => view('pages.help-center'))->name('help-center');
 Route::get('contattaci', [ContactController::class, 'show'])->name('contact');
-Route::post('contattaci', [ContactController::class, 'store'])->name('contact.store');
+Route::post('contattaci', [ContactController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact.store');
 
 // === Redirections 301 des anciens slugs italiens vers les nouveaux slugs roumains ===
 // IMPORTANT : placer AVANT la route {slug} pour garantir l'exécution

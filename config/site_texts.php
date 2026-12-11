@@ -11,16 +11,15 @@ return [
     'groups' => [
         [
             'label' => 'Message de paiement',
-            'hint' => 'Un seul texte pour les phrases affichées au client. Le HTML simple est accepté : entourez chaque phrase avec <p> et </p>.',
+            'hint' => 'Texte vu par le client sur la page de paiement et après la commande. HTML simple autorisé : entourez chaque phrase avec <p> et </p>.',
             'keys' => [
                 'bank.message_html',
             ],
         ],
         [
-            'label' => 'Coordonnées bancaires',
-            'hint' => 'Cochez la case pour les afficher aussi sur la page de confirmation, sous le message. « Supprimer le RIB » les retire de toutes les pages. Vous pouvez les saisir à nouveau ensuite.',
+            'label' => 'Compte bancaire',
+            'hint' => 'Ces informations s’affichent après la commande et sur la page Méthodes de paiement. Utilisez « Supprimer le compte » pour tout effacer, puis saisissez un nouveau compte si besoin.',
             'keys' => [
-                'bank.show_on_confirmation',
                 'bank.holder',
                 'bank.iban',
                 'bank.bic',
@@ -35,18 +34,18 @@ return [
             'type' => 'html',
         ],
         'bank.show_on_confirmation' => [
-            'label' => 'Afficher le nom, l’IBAN, le BIC et le type de virement sur la page de confirmation',
+            'label' => 'Afficher le compte sur la page de confirmation',
             'type' => 'checkbox',
         ],
         'bank.holder' => ['label' => 'Nom du titulaire', 'type' => 'text'],
-        'bank.iban' => ['label' => 'IBAN', 'type' => 'text'],
-        'bank.bic' => ['label' => 'BIC', 'type' => 'text'],
-        'bank.transfer_type' => ['label' => 'Type de virement', 'type' => 'text'],
+        'bank.iban' => ['label' => 'IBAN / numéro de compte', 'type' => 'text'],
+        'bank.bic' => ['label' => 'BIC / SWIFT', 'type' => 'text'],
+        'bank.transfer_type' => ['label' => 'Type de virement (ex. transfer bancar)', 'type' => 'text'],
     ],
 
     'defaults' => [
         'bank.message_html' => '<p>Plata se face numai prin transfer bancar în avans, în lei (RON). Comanda este expediată după primirea plății. Nu acceptăm cardul, PayPal sau alte metode.</p>',
-        'bank.show_on_confirmation' => '0',
+        'bank.show_on_confirmation' => '1',
         'bank.holder' => '',
         'bank.iban' => '',
         'bank.bic' => '',

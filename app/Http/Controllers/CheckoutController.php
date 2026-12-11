@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Mail\NewOrderAdminNotification;
 use App\Mail\OrderConfirmation;
+use App\Mail\PaymentProofReceived;
+use App\Mail\PaymentProofSubmitted;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
@@ -158,6 +160,56 @@ class CheckoutController extends Controller
         $order->load('items');
 
         return view('checkout-success', compact('order'));
+    }
+
+    public function submitProof(Request $request, Order $order): RedirectResponse
+    {
+        if (! $order->isBankTransfer()) {
+            abort(404);
+        }
+
+        $data = $request->validate([
+            'proof' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,webp', 'max:5120'],
+        ]);
+
+        $adminAddress = config('mail.admin_address');
+        if (! is_string($adminAddress) || $adminAddress === '') {
+            return redirect()
+                ->route('checkout.success', $order)
+                ->withErrors([
+                    'proof' => __('L’invio della prova non è disponibile al momento. Contattaci.'),
+                ]);
+        }
+
+        $file = $data['proof'];
+        $storedPath = $file->store('payment-proofs', 'local');
+        if (! is_string($storedPath) || $storedPath === '') {
+            return redirect()
+                ->route('checkout.success', $order)
+                ->withErrors([
+                    'proof' => __('La prova non può essere inviata al momento. Riprova più tardi.'),
+                ]);
+        }
+
+        $originalName = basename(str_replace('\\', '/', (string) $file->getClientOriginalName()));
+        if ($originalName === '' || $originalName === '.' || $originalName === '..') {
+            $originalName = 'dovada.'.$file->getClientOriginalExtension();
+        }
+
+        try {
+            Mail::to($adminAddress)->send(new PaymentProofSubmitted($order, $storedPath, $originalName));
+            Mail::to($order->email)->send(new PaymentProofReceived($order));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()
+                ->route('checkout.success', $order)
+                ->withErrors([
+                    'proof' => __('La prova non può essere inviata al momento. Riprova più tardi.'),
+                ]);
+        }
+
+        return redirect()->route('checkout.success', $order)->with('proof_sent', true);
     }
 
     /**

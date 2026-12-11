@@ -32,21 +32,33 @@ class ContactController extends Controller
             'message' => $data['message'],
         ];
 
-        try {
-            $adminAddress = config('mail.admin_address');
-            if ($adminAddress) {
-                Mail::to($adminAddress)->send(new ContactAdminNotification($contact));
-            }
-
-            Mail::to($contact['email'])->send(new ContactConfirmation($contact));
-        } catch (\Throwable $e) {
-            report($e);
-
-            return back()
+        $adminAddress = config('mail.admin_address');
+        if (! is_string($adminAddress) || $adminAddress === '') {
+            return redirect()
+                ->to(route('contact').'#contact-form')
                 ->withInput()
                 ->withErrors(['email' => __('Il messaggio non può essere inviato al momento. Riprova più tardi.')]);
         }
 
-        return back()->with('success', __('Grazie! La tua richiesta è stata inviata. Riceverai a breve una conferma via e-mail.'));
+        try {
+            Mail::to($adminAddress)->send(new ContactAdminNotification($contact));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()
+                ->to(route('contact').'#contact-form')
+                ->withInput()
+                ->withErrors(['email' => __('Il messaggio non può essere inviato al momento. Riprova più tardi.')]);
+        }
+
+        try {
+            Mail::to($contact['email'])->send(new ContactConfirmation($contact));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return redirect()
+            ->to(route('contact').'#contact-form')
+            ->with('success', __('Grazie! La tua richiesta è stata inviata. Riceverai a breve una conferma via e-mail.'));
     }
 }

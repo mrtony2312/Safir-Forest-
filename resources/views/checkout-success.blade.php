@@ -24,9 +24,41 @@
 
 		@if($order->isBankTransfer())
 			<div class="ph-order-received__instructions">
-				@include('partials.bank-transfer-instructions', [
-					'showAccount' => \App\Support\SiteTexts::text('bank.show_on_confirmation') === '1',
-				])
+				<h2 class="ph-order-received__section-title">{{ __('Come effettuare il bonifico') }}</h2>
+				<p>{{ __('L’ordine è registrato. La spedizione parte solo dopo l’accredito.') }}</p>
+				<ol class="ph-bank-steps">
+					<li>{{ __('Trasferisci l’importo esatto, in lei (RON), sul conto qui sotto.') }}</li>
+					<li>{{ __('Indica il numero dell’ordine nella causale del bonifico.') }}</li>
+					<li>{{ __('Conserva la ricevuta. L’ordine viene spedito dopo la ricezione del pagamento.') }}</li>
+				</ol>
+				<dl class="ph-bank-details">
+					<div>
+						<dt>{{ __('Importo da trasferire') }}</dt>
+						<dd class="ph-bank-details__value">lei {{ number_format($order->total, 2) }}</dd>
+					</div>
+					<div>
+						<dt>{{ __('Causale') }}</dt>
+						<dd class="ph-bank-details__value">{{ $order->reference }}</dd>
+					</div>
+				</dl>
+				@include('partials.bank-transfer-instructions', ['showAccount' => true])
+
+				<form method="POST" action="{{ route('checkout.proof', $order) }}" enctype="multipart/form-data" class="ph-proof">
+					@csrf
+					<h2 class="ph-order-received__section-title">{{ __('Carica la prova del bonifico') }}</h2>
+					<p>{{ __('Allega la ricevuta del trasferimento. Viene inviata subito via e-mail.') }}</p>
+					@if (session('proof_sent'))
+						<p class="ph-proof__success">{{ __('La prova è stata inviata.') }}</p>
+					@endif
+					@error('proof')
+						<p class="ph-proof__error">{{ $message }}</p>
+					@enderror
+					<label class="ph-field">
+						<span class="ph-field__label">{{ __('Ricevuta (JPG, PNG o PDF, massimo 5 MB)') }}</span>
+						<input type="file" name="proof" accept=".jpg,.jpeg,.png,.pdf,.webp,image/jpeg,image/png,application/pdf" required>
+					</label>
+					<button type="submit" class="ph-checkout__submit">{{ __('Invia la prova') }}</button>
+				</form>
 			</div>
 		@endif
 

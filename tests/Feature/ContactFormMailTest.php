@@ -25,7 +25,7 @@ class ContactFormMailTest extends TestCase
 
         $this->from(route('contact'))
             ->post(route('contact.store'), $payload)
-            ->assertRedirect(route('contact'))
+            ->assertRedirect(route('contact').'#contact-form')
             ->assertSessionHas('success');
 
         Mail::assertSent(ContactAdminNotification::class, function (ContactAdminNotification $mail) use ($payload): bool {
@@ -49,6 +49,8 @@ class ContactFormMailTest extends TestCase
             ->post(route('contact.store'), [])
             ->assertRedirect(route('contact'))
             ->assertSessionHasErrors(['name', 'email', 'message']);
+
+        // Validation errors stay on the form without a hash redirect.
 
         Mail::assertNothingSent();
     }

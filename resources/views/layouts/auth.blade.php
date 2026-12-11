@@ -13,5 +13,6 @@
 		</a>
 		@yield('content')
 	</div>
+	@include('partials.omniva-footer')
 </body>
 </html>

@@ -7,7 +7,7 @@
 	@csrf
 	<p class="admin-kicker">Safir Forest</p>
 	<h1>Espace administrateur</h1>
-	<p class="admin-lead">Modification des textes de confirmation et de paiement.</p>
+	<p class="admin-lead">Accès réservé. Gérez ici le compte bancaire affiché aux clients.</p>
 
 	@if ($errors->any())
 		<div class="admin-alert admin-alert--error">

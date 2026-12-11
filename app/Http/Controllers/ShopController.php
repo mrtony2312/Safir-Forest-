@@ -36,7 +36,7 @@ class ShopController extends Controller
 
         $search = trim((string) ($request->input('s') ?: $request->input('search') ?: ''));
         if ($search !== '') {
-            $query->where('name', 'like', '%'.$search.'%');
+            $this->applyAccentInsensitiveNameSearch($query, $search);
         }
 
         $rawCats = $request->input('product_cat', []);
@@ -100,6 +100,64 @@ class ShopController extends Controller
             ])->render(),
             'total' => $total,
         ]);
+    }
+
+    /**
+     * Match product names ignoring Romanian/Italian diacritics (e.g. peleti → Peleți).
+     */
+    protected function applyAccentInsensitiveNameSearch($query, string $search): void
+    {
+        $normalized = $this->normalizeSearchText($search);
+        if ($normalized === '') {
+            return;
+        }
+
+        $foldedName = $this->accentFoldSqlExpression('name');
+        $query->whereRaw('LOWER('.$foldedName.') LIKE ?', ['%'.$normalized.'%']);
+    }
+
+    protected function normalizeSearchText(string $value): string
+    {
+        return mb_strtolower(strtr($value, $this->diacriticMap()), 'UTF-8');
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function diacriticMap(): array
+    {
+        return [
+            'ă' => 'a', 'â' => 'a', 'á' => 'a', 'à' => 'a', 'ã' => 'a',
+            'Ă' => 'a', 'Â' => 'a', 'Á' => 'a', 'À' => 'a', 'Ã' => 'a',
+            'î' => 'i', 'í' => 'i', 'ì' => 'i', 'ï' => 'i',
+            'Î' => 'i', 'Í' => 'i', 'Ì' => 'i', 'Ï' => 'i',
+            'ș' => 's', 'ş' => 's', 'Ș' => 's', 'Ş' => 's',
+            'ț' => 't', 'ţ' => 't', 'Ț' => 't', 'Ţ' => 't',
+            'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e',
+            'É' => 'e', 'È' => 'e', 'Ê' => 'e', 'Ë' => 'e',
+            'ó' => 'o', 'ò' => 'o', 'ô' => 'o', 'ö' => 'o',
+            'Ó' => 'o', 'Ò' => 'o', 'Ô' => 'o', 'Ö' => 'o',
+            'ú' => 'u', 'ù' => 'u', 'û' => 'u', 'ü' => 'u',
+            'Ú' => 'u', 'Ù' => 'u', 'Û' => 'u', 'Ü' => 'u',
+            'ç' => 'c', 'Ç' => 'c',
+            'ñ' => 'n', 'Ñ' => 'n',
+        ];
+    }
+
+    protected function accentFoldSqlExpression(string $column): string
+    {
+        $expression = $column;
+
+        foreach ($this->diacriticMap() as $from => $to) {
+            $expression = 'REPLACE('.$expression.', '.$this->quoteSqlLiteral($from).', '.$this->quoteSqlLiteral($to).')';
+        }
+
+        return $expression;
+    }
+
+    protected function quoteSqlLiteral(string $value): string
+    {
+        return "'".str_replace("'", "''", $value)."'";
     }
 
     protected function applyPriceAndSort($query, Request $request): void

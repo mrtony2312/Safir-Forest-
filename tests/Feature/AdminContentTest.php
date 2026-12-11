@@ -33,8 +33,9 @@ class AdminContentTest extends TestCase
 
         $this->get(route('admin.edit'))
             ->assertOk()
+            ->assertSee('Compte bancaire', false)
             ->assertSee('Message de paiement', false)
-            ->assertSee('Texte complet', false)
+            ->assertSee('IBAN / numéro de compte', false)
             ->assertDontSee('Langue affichée', false)
             ->assertDontSee('Titre du récapitulatif', false)
             ->assertDontSee('Colonne produit', false);
@@ -56,8 +57,9 @@ class AdminContentTest extends TestCase
             ->assertSee('Rezumatul comenzii', false)
             ->assertSee('Pagamento personalizzato.', false)
             ->assertDontSee('alert(1)', false)
-            ->assertDontSee('Nuovo Titolare', false)
-            ->assertDontSee('RO49AAAA1B31007593840000', false)
+            ->assertSee('Nuovo Titolare', false)
+            ->assertSee('RO49AAAA1B31007593840000', false)
+            ->assertSee('Cum faci transferul bancar', false)
             ->assertDontSee('IT09Q3608105138217896017932', false);
 
         $this->post(route('admin.update'), [

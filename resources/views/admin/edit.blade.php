@@ -1,14 +1,15 @@
 @extends('layouts.admin')
 
-@section('title', 'Textes du site')
+@section('title', 'Compte bancaire')
 
 @section('content')
 <form method="POST" action="{{ route('admin.update') }}" class="admin-card">
 	@csrf
 	<div class="admin-toolbar">
 		<div>
-			<p class="admin-kicker">Safir Forest</p>
-			<h1>Textes de paiement</h1>
+			<p class="admin-kicker">Safir Forest · Accès administrateur</p>
+			<h1>Compte bancaire</h1>
+			<p class="admin-lead">Modifiez ou remplacez le compte affiché après la commande. Seul l’administrateur peut ouvrir cette page.</p>
 		</div>
 		<div class="admin-toolbar__actions">
 			<button type="submit" class="admin-button">Enregistrer</button>
@@ -77,8 +78,8 @@
 	@endforeach
 
 	<div class="admin-actions">
-		<button type="submit" class="admin-button">Enregistrer</button>
-		<button type="submit" class="admin-button admin-button--danger" form="admin-delete-rib">Supprimer le RIB</button>
+		<button type="submit" class="admin-button">Enregistrer les modifications</button>
+		<button type="submit" class="admin-button admin-button--danger" form="admin-delete-rib">Supprimer le compte</button>
 	</div>
 </form>
 
@@ -86,7 +87,7 @@
 	@csrf
 </form>
 
-<form id="admin-delete-rib" method="POST" action="{{ route('admin.bank.destroy') }}" onsubmit="return confirm('Supprimer le RIB de toutes les pages ?');">
+<form id="admin-delete-rib" method="POST" action="{{ route('admin.bank.destroy') }}" onsubmit="return confirm('Supprimer le compte bancaire de toutes les pages du site ?');">
 	@csrf
 	@method('DELETE')
 </form>

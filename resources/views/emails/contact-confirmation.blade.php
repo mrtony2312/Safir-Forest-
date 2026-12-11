@@ -13,7 +13,7 @@
 
 {{ $contact['message'] }}
 
-{{ __('Per questioni urgenti puoi scriverci a :email.', ['email' => config('mail.admin_address')]) }}
+{{ __('Per questioni urgenti puoi chiamarci al :phone.', ['phone' => '+40 758 277 399']) }}
 
 <x-mail::button :url="route('shop')" color="primary">
 {{ __('Vai al negozio') }}

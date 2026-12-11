@@ -124,32 +124,49 @@ class AdminContentController extends Controller
 
         SiteTexts::flush($data['locale']);
 
+        $hasAccount = false;
+        foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.transfer_type'] as $key) {
+            if (trim(SiteTexts::text($key, $data['locale'])) !== '') {
+                $hasAccount = true;
+                break;
+            }
+        }
+
+        SiteText::query()->updateOrCreate(
+            ['locale' => $data['locale'], 'key' => 'bank.show_on_confirmation'],
+            ['value' => $hasAccount ? '1' : '0'],
+        );
+
+        SiteTexts::flush($data['locale']);
+
         return redirect()
             ->route('admin.edit', ['locale' => $data['locale']])
-            ->with('success', 'Textes enregistrés.');
+            ->with('success', 'Compte bancaire enregistré.');
     }
 
     public function destroyBankDetails(): RedirectResponse
     {
-        $locale = SiteTexts::locale();
+        $locales = array_keys(config('site_texts.locales', []));
 
-        foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.transfer_type'] as $key) {
+        foreach ($locales as $locale) {
+            foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.transfer_type'] as $key) {
+                SiteText::query()->updateOrCreate(
+                    ['locale' => $locale, 'key' => $key],
+                    ['value' => ''],
+                );
+            }
+
             SiteText::query()->updateOrCreate(
-                ['locale' => $locale, 'key' => $key],
-                ['value' => ''],
+                ['locale' => $locale, 'key' => 'bank.show_on_confirmation'],
+                ['value' => '0'],
             );
         }
 
-        SiteText::query()->updateOrCreate(
-            ['locale' => $locale, 'key' => 'bank.show_on_confirmation'],
-            ['value' => '0'],
-        );
-
-        SiteTexts::flush($locale);
+        SiteTexts::flush();
 
         return redirect()
             ->route('admin.edit')
-            ->with('success', 'Le RIB a été supprimé des pages.');
+            ->with('success', 'Le compte bancaire a été supprimé du site.');
     }
 
     public function logout(Request $request): RedirectResponse

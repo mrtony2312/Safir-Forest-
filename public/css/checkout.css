@@ -458,6 +458,32 @@
 	color: #3a3f48;
 }
 
+.ph-bank-steps {
+	margin: 12px 0 18px;
+	padding-left: 1.2rem;
+}
+
+.ph-bank-steps li + li {
+	margin-top: 6px;
+}
+
+.ph-proof {
+	margin-top: 28px;
+	padding-top: 20px;
+	border-top: 1px solid #ecf0f4;
+}
+
+.ph-proof__success {
+	margin: 0 0 12px;
+	color: #1d6b3a;
+	font-weight: 600;
+}
+
+.ph-proof__error {
+	margin: 0 0 12px;
+	color: #b42318;
+}
+
 .ph-bank-message p {
 	margin: 0 0 12px;
 }

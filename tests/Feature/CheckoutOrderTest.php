@@ -2,10 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Mail\PaymentProofReceived;
+use App\Mail\PaymentProofSubmitted;
 use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class CheckoutOrderTest extends TestCase
@@ -52,6 +56,11 @@ class CheckoutOrderTest extends TestCase
             ->assertSee('Mulțumim. Comanda ta a fost înregistrată.', false)
             ->assertSee('Transfer bancar în avans', false)
             ->assertSee('Plata se face numai prin transfer bancar în avans, în lei (RON).', false)
+            ->assertSee('Cum faci transferul bancar', false)
+            ->assertSee('Suma de transferat', false)
+            ->assertSee($order->reference, false)
+            ->assertSee('Încarcă dovada transferului', false)
+            ->assertSee(route('checkout.proof', $order), false)
             ->assertDontSee('Paga direttamente sul nostro conto bancario.', false)
             ->assertDontSee('ricevuta via WhatsApp', false)
             ->assertDontSee('Licari Alessia', false)
@@ -87,5 +96,32 @@ class CheckoutOrderTest extends TestCase
             ])
             ->assertRedirect(route('checkout'))
             ->assertSessionHasErrors(['email', 'first_name', 'last_name', 'address', 'postal_code', 'city']);
+    }
+
+    public function test_customer_can_email_the_transfer_proof(): void
+    {
+        Mail::fake();
+        Storage::fake('local');
+        config(['mail.admin_address' => 'shop@example.com']);
+
+        $order = Order::factory()->create([
+            'payment_method' => 'bonifico',
+            'email' => 'cliente@example.com',
+        ]);
+
+        $this->post(route('checkout.proof', $order), [
+            'proof' => UploadedFile::fake()->create('dovada.pdf', 120, 'application/pdf'),
+        ])->assertRedirect(route('checkout.success', $order))
+            ->assertSessionHas('proof_sent');
+
+        Mail::assertSent(PaymentProofSubmitted::class, function (PaymentProofSubmitted $mail): bool {
+            return $mail->hasTo('shop@example.com')
+                && $mail->proofName === 'dovada.pdf'
+                && count($mail->attachments()) === 1;
+        });
+        Mail::assertSent(PaymentProofReceived::class, function (PaymentProofReceived $mail): bool {
+            return $mail->hasTo('cliente@example.com');
+        });
+        $this->assertNotEmpty(Storage::disk('local')->allFiles('payment-proofs'));
     }
 }
