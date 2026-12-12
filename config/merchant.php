@@ -63,7 +63,7 @@ return [
         'mcz-stream-comfort-air-12-up-soba-pe-peleti-otel-sau-piatra-naturala' => '1613144', // STREAM COMFORT AIR 12 UP! M2
         'mcz-cute-air-8-up-soba-pe-peleti-compacta-iesire-superioara' => '200782', // CUTE AIR 8 M1 (= UP)
         'mcz-doc-comfort-air-9-r-soba-pe-peleti-subtire-canalizabila-88-kw' => '1613148', // DOC COMFORT AIR 9 M2
-        // Ego Comfort Air 10 M3: EPREL registration not confirmed yet — do not invent.
+        'mcz-ego-comfort-air-10-m3-soba-pe-peleti-otel-canalizabila' => '1613113', // EGO COMFORT AIR 10 M3 (eprel.ec.europa.eu/qr/1613113)
     ],
 
     /**

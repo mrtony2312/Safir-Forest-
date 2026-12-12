@@ -79,6 +79,19 @@ class MerchantUnitPricingAndCertificationTest extends TestCase
 
         config([
             'merchant.confirmed_eprel.mcz-stream-comfort-air-12-up-soba-pe-peleti-otel-sau-piatra-naturala' => '1613144',
+            'merchant.confirmed_eprel.mcz-ego-comfort-air-10-m3-soba-pe-peleti-otel-canalizabila' => '1613113',
+        ]);
+
+        Product::factory()->create([
+            'category_id' => $stoveCategory->id,
+            'name' => 'MCZ Ego Comfort Air 10 M3 sobă pe peleți',
+            'slug' => 'mcz-ego-comfort-air-10-m3-soba-pe-peleti-otel-canalizabila',
+            'brand' => 'MCZ',
+            'price' => 1100,
+            'regular_price' => 1100,
+            'image' => $image,
+            'energy_efficiency_class' => 'A+',
+            'in_stock' => true,
         ]);
 
         $response = $this->get(route('merchant.feed'));
@@ -89,6 +102,7 @@ class MerchantUnitPricingAndCertificationTest extends TestCase
         $response->assertSee('<g:certification_authority>EC</g:certification_authority>', false);
         $response->assertSee('<g:certification_name>EPREL</g:certification_name>', false);
         $response->assertSee('<g:certification_code>1613144</g:certification_code>', false);
+        $response->assertSee('<g:certification_code>1613113</g:certification_code>', false);
         $response->assertDontSee('<g:energy_efficiency_class>', false);
     }
 
