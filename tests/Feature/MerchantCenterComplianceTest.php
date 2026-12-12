@@ -136,7 +136,8 @@ class MerchantCenterComplianceTest extends TestCase
         $response->assertSee('<g:max_handling_time>3</g:max_handling_time>', false);
         $response->assertSee('<g:min_transit_time>2</g:min_transit_time>', false);
         $response->assertSee('<g:max_transit_time>3</g:max_transit_time>', false);
-        $response->assertSee('<g:energy_efficiency_class>A+</g:energy_efficiency_class>', false);
+        // Romania is an EU target: feed must not use deprecated energy_efficiency_class.
+        $response->assertDontSee('<g:energy_efficiency_class>', false);
         $response->assertDontSee('<g:mpn>', false);
         $response->assertDontSee('<g:brand>Rizzo Christian</g:brand>', false);
 

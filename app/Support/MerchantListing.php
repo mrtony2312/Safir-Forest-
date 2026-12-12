@@ -147,21 +147,86 @@ class MerchantListing
         );
     }
 
+    /**
+     * Feed-only: energy_efficiency_class is CH/NO/UK only (April 2025+).
+     * Romania (EU) must use g:certification with an EPREL code instead.
+     */
+    public function feedEnergyEfficiencyClass(): ?string
+    {
+        if ($this->targetsEuropeanUnionMarket()) {
+            return null;
+        }
+
+        return $this->energyEfficiencyClass();
+    }
+
+    /**
+     * @return array{authority: string, name: string, code: string}|null
+     */
+    public function certification(): ?array
+    {
+        if (! $this->targetsEuropeanUnionMarket()) {
+            return null;
+        }
+
+        $code = config('merchant.confirmed_eprel.'.$this->product->slug)
+            ?? config('merchant.confirmed_eprel')[$this->product->slug] ?? null;
+
+        if (! is_string($code) || trim($code) === '' || ! ctype_digit(trim($code))) {
+            return null;
+        }
+
+        return [
+            'authority' => 'EC',
+            'name' => 'EPREL',
+            'code' => trim($code),
+        ];
+    }
+
+    /**
+     * @return array{measure: string, base: string}|null
+     */
+    public function unitPricing(): ?array
+    {
+        // Google: do not submit unit pricing together with energy_efficiency_class.
+        if ($this->feedEnergyEfficiencyClass() !== null) {
+            return null;
+        }
+
+        return MerchantUnitPricing::forProduct($this->product);
+    }
+
+    public function targetsEuropeanUnionMarket(): bool
+    {
+        $country = strtoupper((string) config('merchant.market.country', 'RO'));
+
+        return ! in_array($country, ['CH', 'NO', 'GB', 'UK'], true);
+    }
+
     public function imageUrl(): ?string
     {
-        $relative = ltrim(str_replace('\\', '/', (string) $this->product->image), '/');
+        $candidates = [];
 
+        $relative = ltrim(str_replace('\\', '/', (string) $this->product->image), '/');
         if ($this->isUsableImage($relative)) {
-            return $this->absoluteHttps(asset($relative));
+            $candidates[] = $relative;
         }
 
         if ($this->product->relationLoaded('images')) {
             foreach ($this->product->images as $image) {
                 $path = ltrim(str_replace('\\', '/', (string) $image->path), '/');
-                if ($this->isUsableImage($path)) {
-                    return $this->absoluteHttps(asset($path));
+                if ($this->isUsableImage($path) && ! in_array($path, $candidates, true)) {
+                    $candidates[] = $path;
                 }
             }
+        }
+
+        if ($candidates !== []) {
+            usort($candidates, function (string $a, string $b): int {
+                return $this->imageOverlayScore($a) <=> $this->imageOverlayScore($b);
+            });
+
+            return $this->absoluteHttps(asset($candidates[0]));
         }
 
         $resolved = $this->product->imageUrl();
@@ -404,6 +469,21 @@ class MerchantListing
             && ! $this->isLogo($relative)
             && is_file(public_path($relative))
             && filesize(public_path($relative)) > 0;
+    }
+
+    private function imageOverlayScore(string $path): int
+    {
+        $haystack = mb_strtolower($path);
+        $score = 0;
+
+        foreach (config('merchant.image_overlay_tokens', []) as $token) {
+            $token = mb_strtolower((string) $token);
+            if ($token !== '' && str_contains($haystack, $token)) {
+                $score += 10;
+            }
+        }
+
+        return $score;
     }
 
     private function isLogo(string $path): bool

@@ -43,8 +43,19 @@
 		<g:identifier_exists>no</g:identifier_exists>
 		@endif
 		<g:google_product_category>{{ $item->googleProductCategory() }}</g:google_product_category>
-		@if ($item->energyEfficiencyClass())
-		<g:energy_efficiency_class>{{ $item->energyEfficiencyClass() }}</g:energy_efficiency_class>
+		@if ($unitPricing = $item->unitPricing())
+		<g:unit_pricing_measure>{{ $unitPricing['measure'] }}</g:unit_pricing_measure>
+		<g:unit_pricing_base_measure>{{ $unitPricing['base'] }}</g:unit_pricing_base_measure>
+		@endif
+		@if ($certification = $item->certification())
+		<g:certification>
+			<g:certification_authority>{{ $certification['authority'] }}</g:certification_authority>
+			<g:certification_name>{{ $certification['name'] }}</g:certification_name>
+			<g:certification_code>{{ $certification['code'] }}</g:certification_code>
+		</g:certification>
+		@endif
+		@if ($item->feedEnergyEfficiencyClass())
+		<g:energy_efficiency_class>{{ $item->feedEnergyEfficiencyClass() }}</g:energy_efficiency_class>
 		@endif
 		<g:shipping>
 			<g:country>{{ $shipping['country'] }}</g:country>

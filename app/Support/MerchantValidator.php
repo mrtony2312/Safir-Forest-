@@ -165,6 +165,32 @@ class MerchantValidator
             $issues[] = $this->issue($listing, 'link', $listing->link(), 'https absolute URL', 'CRITICAL', 'Product link is not HTTPS absolute.', 'Set APP_URL to https://safirforest.fr.');
         }
 
+        if (MerchantUnitPricing::requiresUnitPricing($product) && $listing->unitPricing() === null) {
+            $issues[] = $this->issue(
+                $listing,
+                'unit_pricing_measure',
+                '',
+                'explicit kg or cbm/RM in the title/description',
+                'IMPORTANT',
+                'Solid fuel offer without a parseable unit pricing measure (required for Romania).',
+                'State the total net weight in kg or volume in RM/cbm on the product title.'
+            );
+        }
+
+        if (in_array($product->category?->slug, ['stufe-a-pellet', 'sobe-pe-peleti'], true)
+            && $listing->targetsEuropeanUnionMarket()
+            && $listing->certification() === null) {
+            $issues[] = $this->issue(
+                $listing,
+                'certification',
+                '',
+                'EC:EPREL:<registration number>',
+                'IMPORTANT',
+                'Pellet stove targeting the EU without a confirmed EPREL certification code.',
+                'Add the official EPREL registration number to config/merchant.php confirmed_eprel for this slug.'
+            );
+        }
+
         return $issues;
     }
 
