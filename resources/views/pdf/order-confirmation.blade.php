@@ -92,7 +92,7 @@
 		@if($bank['iban'] !== '')IBAN: {{ $bank['iban'] }}<br>@endif
 		@if($bank['bank'] !== ''){{ __('Banca') }}: {{ $bank['bank'] }}<br>@endif
 		@if($bank['bic'] !== '')SWIFT: {{ $bank['bic'] }}<br>@endif
-		{{ __('Termine di pagamento: 7 giorni di calendario dalla conferma dell’ordine.') }}
+		{{ __('Termine di pagamento: 24 ore dalla conferma dell’ordine.') }}
 	</div>
 
 	<p class="notice">{{ __('Questo documento conferma la ricezione dell’ordine e non attesta l’incasso del pagamento.') }}</p>

@@ -80,7 +80,7 @@ class CheckoutOrderTest extends TestCase
             ->assertSee($order->reference, false)
             ->assertSee('Încarcă dovada transferului', false)
             ->assertSee('Dacă în 5 minute nu trimiți chitanța', false)
-            ->assertSee('Transferul trebuie să ajungă în 7 zile calendaristice', false)
+            ->assertSee('Transferul trebuie să ajungă în 24 de ore', false)
             ->assertSee('Efectuați transferul bancar folosind numărul comenzii', false)
             ->assertSee('Fotografie (JPG, PNG, WEBP, HEIC) sau PDF', false)
             ->assertSee('Pregătire: 1–3 zile lucrătoare după confirmarea plății.', false)

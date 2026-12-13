@@ -17,6 +17,6 @@
 	<p style="margin:0 0 24px;">{{ __('Preparazione: 1–3 giorni lavorativi dopo la conferma del pagamento. Trasporto: 2–3 giorni lavorativi. Tempo totale indicativo: 3–6 giorni lavorativi dopo la conferma del pagamento.') }}</p>
 	<p style="margin:0 0 24px;">{{ __('Spedizione gratuita in Romania') }}</p>
 	@include('emails.partials.bank-box')
-	<p style="margin:0 0 16px;">{{ __('Termine di pagamento: 7 giorni di calendario dalla conferma dell’ordine.') }}</p>
+	<p style="margin:0 0 16px;">{{ __('Termine di pagamento: 24 ore dalla conferma dell’ordine.') }}</p>
 	<a href="{{ route('checkout.success', $order) }}" style="display:inline-block;padding:14px 22px;background:#243128;color:#ffffff;text-decoration:none;border-radius:999px;font-size:15px;">{{ __('Apri la pagina di pagamento') }}</a>
 @endsection

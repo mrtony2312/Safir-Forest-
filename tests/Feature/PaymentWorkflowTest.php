@@ -159,7 +159,7 @@ class PaymentWorkflowTest extends TestCase
             'order_mail_sent_at' => now(),
             'reminder_sent_at' => now(),
         ]);
-        $waiting->forceFill(['created_at' => now()->subDays(6)])->save();
+        $waiting->forceFill(['created_at' => now()->subHours(13)])->save();
 
         app(OrderNotifier::class)->cancelExpired();
         $this->assertSame('pending_payment', $waiting->fresh()->status);
@@ -170,7 +170,7 @@ class PaymentWorkflowTest extends TestCase
         $this->assertSame('pending_payment', $waiting->fresh()->status);
 
         $waiting->forceFill([
-            'created_at' => now()->subDays(8),
+            'created_at' => now()->subHours(25),
             'cancel_warning_sent_at' => now()->subHours(13),
         ])->save();
 
@@ -181,7 +181,7 @@ class PaymentWorkflowTest extends TestCase
             'proof_uploaded_at' => now(),
             'cancel_warning_sent_at' => now()->subHours(13),
         ]);
-        $withProof->forceFill(['created_at' => now()->subDays(8)])->save();
+        $withProof->forceFill(['created_at' => now()->subHours(25)])->save();
 
         app(OrderNotifier::class)->cancelExpired();
 

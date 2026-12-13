@@ -26,7 +26,7 @@
 			<div class="ph-order-received__instructions">
 				<h2 class="ph-order-received__section-title">{{ __('Come effettuare il bonifico') }}</h2>
 				<p>{{ __('Effettua il bonifico usando il numero dell’ordine come riferimento di pagamento. L’ordine viene elaborato solo dopo la conferma dell’accredito sul nostro conto.') }}</p>
-				<p>{{ __('Il bonifico deve arrivare entro 7 giorni di calendario dalla conferma dell’ordine. Ti avvisiamo prima di un eventuale annullamento. La mancanza della prova non annulla l’ordine prima di questa scadenza. Se la prova è in verifica, l’ordine non viene annullato automaticamente.') }}</p>
+				<p>{{ __('Il bonifico deve arrivare entro 24 ore dalla conferma dell’ordine. Ti avvisiamo prima di un eventuale annullamento. La mancanza della prova non annulla l’ordine prima di questa scadenza. Se la prova è in verifica, l’ordine non viene annullato automaticamente.') }}</p>
 				<p>{{ __('Se entro 5 minuti non invii la ricevuta, ricevi un’e-mail con il link di questa pagina e il numero di conto.') }}</p>
 				<p>{{ __('Preparazione: 1–3 giorni lavorativi dopo la conferma del pagamento. Trasporto: 2–3 giorni lavorativi. Tempo totale indicativo: 3–6 giorni lavorativi dopo la conferma del pagamento.') }}</p>
 				<p>{{ __('Spedizione gratuita in Romania') }}</p>

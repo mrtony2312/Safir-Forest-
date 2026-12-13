@@ -24,9 +24,9 @@ return [
         'completed' => 'Livrată',
     ],
 
-    'payment_deadline_days' => 7,
+    'payment_deadline_hours' => 24,
 
-    'payment_warning_days' => 5,
+    'payment_warning_hours' => 12,
 
     // Les commandes créées avant cette heure ne reçoivent pas les relances automatiques.
     'payment_automation_starts_at' => '2026-12-13 18:00:00',

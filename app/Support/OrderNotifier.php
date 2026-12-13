@@ -82,14 +82,14 @@ class OrderNotifier
 
     public function sendDeadlineWarnings(): void
     {
-        $warningDays = (int) config('billing.payment_warning_days', 5);
+        $warningHours = (int) config('billing.payment_warning_hours', 12);
 
         $this->automated()
             ->whereIn('status', [OrderStatus::PendingPayment->value, 'pending'])
             ->whereIn('payment_method', ['bonifico', 'vorkasse'])
             ->whereNull('payment_confirmed_at')
             ->whereNull('cancel_warning_sent_at')
-            ->where('created_at', '<=', now()->subDays($warningDays))
+            ->where('created_at', '<=', now()->subHours($warningHours))
             ->orderBy('id')
             ->each(function (Order $order): void {
                 $this->sendOnce($order, 'cancel_warning_sent_at', function (Order $fresh): void {
@@ -102,7 +102,7 @@ class OrderNotifier
 
     public function cancelExpired(): void
     {
-        $deadlineDays = (int) config('billing.payment_deadline_days', 7);
+        $deadlineHours = (int) config('billing.payment_deadline_hours', 24);
 
         $this->automated()
             ->whereIn('status', [OrderStatus::PendingPayment->value, 'pending'])
@@ -110,7 +110,7 @@ class OrderNotifier
             ->whereNull('payment_confirmed_at')
             ->whereNotNull('cancel_warning_sent_at')
             ->where('cancel_warning_sent_at', '<=', now()->subHours(12))
-            ->where('created_at', '<=', now()->subDays($deadlineDays))
+            ->where('created_at', '<=', now()->subHours($deadlineHours))
             ->orderBy('id')
             ->each(function (Order $order): void {
                 $updated = Order::query()
@@ -132,7 +132,7 @@ class OrderNotifier
                     'from_status' => OrderStatus::PendingPayment->value,
                     'to_status' => OrderStatus::Cancelled->value,
                     'user_id' => null,
-                    'reason' => 'Annulation automatique : virement non confirmé après 7 jours, avertissement déjà envoyé.',
+                    'reason' => 'Annulation automatique : virement non confirmé après 24 heures, avertissement déjà envoyé.',
                 ]);
 
                 $this->sendCancellation($order);

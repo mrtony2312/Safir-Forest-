@@ -396,7 +396,7 @@
     "Successfully added to your cart": "Adăugat cu succes în coș",
     "Preparazione: 1–3 giorni lavorativi dopo la conferma del pagamento. Trasporto: 2–3 giorni lavorativi. Tempo totale indicativo: 3–6 giorni lavorativi dopo la conferma del pagamento.": "Pregătire: 1–3 zile lucrătoare după confirmarea plății. Transport: 2–3 zile lucrătoare. Termen total orientativ: 3–6 zile lucrătoare după confirmarea plății.",
     "Effettua il bonifico usando il numero dell’ordine come riferimento di pagamento. L’ordine viene elaborato solo dopo la conferma dell’accredito sul nostro conto.": "Efectuați transferul bancar folosind numărul comenzii ca referință de plată. Comanda va fi procesată numai după confirmarea încasării banilor în contul nostru bancar.",
-    "Il bonifico deve arrivare entro 7 giorni di calendario dalla conferma dell’ordine. Ti avvisiamo prima di un eventuale annullamento. La mancanza della prova non annulla l’ordine prima di questa scadenza. Se la prova è in verifica, l’ordine non viene annullato automaticamente.": "Transferul trebuie să ajungă în 7 zile calendaristice de la confirmarea comenzii. Te anunțăm înainte de o eventuală anulare. Lipsa dovezii nu anulează comanda înainte de acest termen. Dacă dovada este în verificare, comanda nu este anulată automat.",
+    "Il bonifico deve arrivare entro 24 ore dalla conferma dell’ordine. Ti avvisiamo prima di un eventuale annullamento. La mancanza della prova non annulla l’ordine prima di questa scadenza. Se la prova è in verifica, l’ordine non viene annullato automaticamente.": "Transferul trebuie să ajungă în 24 de ore de la confirmarea comenzii. Te anunțăm înainte de o eventuală anulare. Lipsa dovezii nu anulează comanda înainte de acest termen. Dacă dovada este în verificare, comanda nu este anulată automat.",
     "Conferma ordine #:reference – SAFIR FOREST": "Confirmare comandă #:reference – SAFIR FOREST",
     "Pagamento in attesa – comanda #:reference": "Plată în așteptare – Comanda #:reference",
     "Questa conferma attesta la ricezione dell’ordine, non l’avvenuto pagamento. L’ordine sarà elaborato dopo la verifica dell’accredito del bonifico.": "Această confirmare reprezintă confirmarea primirii comenzii, nu confirmarea efectuării plății. Comanda va fi procesată după verificarea încasării transferului bancar.",
@@ -405,7 +405,7 @@
     "Istruzioni di pagamento": "Instrucțiuni de plată",
     "Riferimento obbligatorio del bonifico": "Referință obligatorie a transferului",
     "Beneficiario": "Beneficiar",
-    "Termine di pagamento: 7 giorni di calendario dalla conferma dell’ordine.": "Termen de plată: 7 zile calendaristice de la confirmarea comenzii.",
+    "Termine di pagamento: 24 ore dalla conferma dell’ordine.": "Termen de plată: 24 de ore de la confirmarea comenzii.",
     "Apri la pagina di pagamento": "Deschide pagina de plată",
     "Pagina di pagamento": "Pagina de plată",
     "Non abbiamo ancora ricevuto la prova di pagamento della comanda #:reference.": "Nu am primit încă dovada plății pentru comanda #:reference.",
@@ -434,7 +434,7 @@
     "Quantità": "Cantitate",
     "Data invio:": "Data trimiterii:",
     "Avviso di pagamento – comanda #:reference": "Avertizare plată – comanda #:reference",
-    "Il termine di pagamento della comanda #:reference scade tra poco. Se il bonifico non è confermato entro 7 giorni dalla comanda, la comanda in attesa di pagamento viene annullata.": "Termenul de plată al comenzii #:reference se apropie. Dacă transferul nu este confirmat în 7 zile de la comandă, comanda aflată în așteptarea plății este anulată.",
+    "Il termine di pagamento della comanda #:reference scade tra poco. Se il bonifico non è confermato entro 24 ore dalla comanda, la comanda in attesa di pagamento viene annullata.": "Termenul de plată al comenzii #:reference se apropie. Dacă transferul nu este confirmat în 24 de ore de la comandă, comanda aflată în așteptarea plății este anulată.",
     "Comanda annullata #:reference – SAFIR FOREST": "Comandă anulată #:reference – SAFIR FOREST",
-    "La comanda #:reference è stata annullata perché il bonifico non risulta confermato entro 7 giorni. Se hai già pagato, contattaci.": "Comanda #:reference a fost anulată deoarece transferul nu a fost confirmat în 7 zile. Dacă ai plătit deja, contactează-ne."
+    "La comanda #:reference è stata annullata perché il bonifico non risulta confermato entro 24 ore. Se hai già pagato, contattaci.": "Comanda #:reference a fost anulată deoarece transferul nu a fost confirmat în 24 de ore. Dacă ai plătit deja, contactează-ne."
 }
