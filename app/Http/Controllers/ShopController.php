@@ -25,9 +25,23 @@ class ShopController extends Controller
         $brennholzProducts = $byCategory('lemn-de-foc');
         $smokelessCoalProducts = $byCategory('carbune-fara-fum');
 
+        $homeCategoryOrder = ['carbune-fara-fum', 'peleti-din-lemn', 'sobe-pe-peleti', 'lemn-de-foc', 'brichete-din-lemn'];
+        $homeCategories = Category::query()
+            ->withCount('products')
+            ->with(['products' => fn ($query) => $query->latest()->limit(1)])
+            ->get()
+            ->filter(fn (Category $category) => $category->products_count > 0)
+            ->sortBy(function (Category $category) use ($homeCategoryOrder): int {
+                $position = array_search($category->slug, $homeCategoryOrder, true);
+
+                return $position === false ? PHP_INT_MAX : $position;
+            })
+            ->values();
+
         return view('home', compact(
             'categories', 'featured',
-            'pelletofenProducts', 'holzpelletsProducts', 'brennholzProducts', 'smokelessCoalProducts'
+            'pelletofenProducts', 'holzpelletsProducts', 'brennholzProducts', 'smokelessCoalProducts',
+            'homeCategories'
         ));
     }
 

@@ -115,6 +115,58 @@
                     </div>
                 </div>
             </section>
+            @php
+                $marqueePhrases = [
+                    ['text' => 'Livrare gratuită în România', 'stroke' => false],
+                    ['text' => 'Cărbune fără fum', 'stroke' => true],
+                    ['text' => 'Peleți de lemn', 'stroke' => false],
+                    ['text' => 'Lemne de foc uscate', 'stroke' => true],
+                ];
+            @endphp
+            <div class="sf-marquee" aria-label="{{ implode(' · ', array_column($marqueePhrases, 'text')) }}">
+                <div class="sf-marquee__track" aria-hidden="true">
+                    @foreach (range(1, 4) as $copy)
+                        @foreach ($marqueePhrases as $phrase)
+                            <div class="sf-marquee__item sf-reveal sf-reveal--blur">
+                                <p @class(['sf-marquee__text', 'sf-marquee__text--stroke' => $phrase['stroke']])>{{ $phrase['text'] }}</p>
+                            </div>
+                            <div class="sf-marquee__item sf-reveal sf-reveal--blur">
+                                <span class="sf-marquee__dot"></span>
+                            </div>
+                        @endforeach
+                    @endforeach
+                </div>
+            </div>
+            @if ($homeCategories->isNotEmpty())
+                <div class="sf-cats">
+                    <div class="sf-container">
+                        <div class="sf-cats__heading sf-reveal sf-reveal--blur">
+                            <h3 class="sf-cats__title">CATEGORIILE NOASTRE</h3>
+                            <a href="{{ route('shop') }}" class="sf-btn-line">VEZI TOATE PRODUSELE</a>
+                        </div>
+                        <div class="swiper sf-cats__swiper" dir="ltr">
+                            <div class="swiper-wrapper">
+                                @foreach ($homeCategories as $homeCategory)
+                                    <div class="swiper-slide">
+                                        <div class="sf-cate sf-reveal">
+                                            <a href="{{ route('category', $homeCategory->slug) }}" class="sf-cate__image">
+                                                <img loading="lazy" width="180" height="180"
+                                                    src="{{ $homeCategory->products->first()?->imageUrl(asset($homeCategory->image)) ?? asset($homeCategory->image) }}"
+                                                    alt="{{ $homeCategory->name }}">
+                                            </a>
+                                            <a href="{{ route('category', $homeCategory->slug) }}" class="sf-cate__name">
+                                                {{ $homeCategory->name }}
+                                                <span class="sf-cate__count">{{ str_pad((string) $homeCategory->products_count, 2, '0', STR_PAD_LEFT) }}</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                        <div class="sf-line-pagination"></div>
+                    </div>
+                </div>
+            @endif
             @if ($smokelessCoalProducts->isNotEmpty())
                 <div class="elementor-element elementor-element-dc647f8 e-con e-atomic-element e-flexbox-base e-b8532f8 home-smokeless-coal">
                     <div class="elementor-element elementor-element-44e50ea e-flex e-con-boxed e-con e-parent">
@@ -403,3 +455,81 @@
     </div><!-- #content -->
 
 @endsection
+
+@push('styles')
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500&display=swap">
+    <link rel="stylesheet" id="home-omniva-css" href="{{ asset('css/home-omniva.css') }}?ver=2" media="all" />
+@endpush
+
+@push('scripts')
+    <script>
+        (function () {
+            var marqueeTrack = document.querySelector('.sf-marquee__track');
+            var marqueeSpeedInPixelsPerSecond = 100;
+
+            function updateMarqueeDuration() {
+                if (marqueeTrack) {
+                    var duration = (marqueeTrack.scrollWidth / 2) / marqueeSpeedInPixelsPerSecond;
+                    marqueeTrack.style.setProperty('--sf-marquee-duration', duration + 's');
+                }
+            }
+
+            updateMarqueeDuration();
+            window.addEventListener('load', updateMarqueeDuration);
+            window.addEventListener('resize', updateMarqueeDuration);
+
+            var categorySwiper = document.querySelector('.sf-cats__swiper');
+
+            if (categorySwiper && window.Swiper) {
+                new Swiper(categorySwiper, {
+                    speed: 800,
+                    slidesPerView: 2,
+                    slidesPerGroup: 2,
+                    spaceBetween: 15,
+                    observer: true,
+                    observeParents: true,
+                    pagination: {
+                        el: document.querySelector('.sf-line-pagination'),
+                        clickable: true,
+                        bulletClass: 'sf-line-pagination__bullet',
+                        bulletActiveClass: 'is-active',
+                    },
+                    breakpoints: {
+                        575: { slidesPerView: 3, slidesPerGroup: 3, spaceBetween: 15 },
+                        768: { slidesPerView: 4, slidesPerGroup: 4, spaceBetween: 30 },
+                        1200: { slidesPerView: 6, slidesPerGroup: 6, spaceBetween: 58 },
+                    },
+                });
+            }
+
+            var revealSections = document.querySelectorAll('.sf-marquee, .sf-cats');
+
+            function revealSection(section) {
+                section.querySelectorAll('.sf-reveal').forEach(function (element) {
+                    element.classList.add('is-visible');
+                });
+            }
+
+            if (!('IntersectionObserver' in window)) {
+                revealSections.forEach(revealSection);
+
+                return;
+            }
+
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        revealSection(entry.target);
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            });
+
+            revealSections.forEach(function (section) {
+                revealObserver.observe(section);
+            });
+        })();
+    </script>
+@endpush

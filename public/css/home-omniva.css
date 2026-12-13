@@ -1,0 +1,349 @@
+/* Home: scrolling text band + category carousel (Omniva "Pod Store" layout). */
+
+.sf-marquee {
+    background: #FFE8CD;
+    overflow: hidden;
+}
+
+.sf-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: sf-marquee var(--sf-marquee-duration, 40s) linear infinite;
+}
+
+.sf-marquee__item {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding-top: 23px;
+    padding-bottom: 23px;
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+.sf-marquee__text {
+    margin: 0;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(28px, 3.5vw, 32px);
+    line-height: clamp(28px, 4.2vw, 48px);
+    font-weight: 400;
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: #1A1A1A;
+}
+
+.sf-marquee__text--stroke {
+    color: #FFE8CD;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+.sf-marquee__dot {
+    display: flex;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1A1A1A;
+}
+
+@keyframes sf-marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (min-width: 1200px) {
+    .sf-marquee__item {
+        margin-left: 24px;
+        margin-right: 24px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .sf-marquee__item {
+        margin-left: 32px;
+        margin-right: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sf-marquee__track {
+        animation-duration: 0s;
+    }
+}
+
+.sf-cats {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.sf-container {
+    width: 1400px;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.sf-cats__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 48px;
+}
+
+.sf-cats__title {
+    margin: 0;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(24px, 3.4vw, 36px);
+    line-height: clamp(32px, 4.2vw, 44px);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #1A1A1A;
+}
+
+.sf-btn-line {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #000;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sf-btn-line:hover,
+.sf-btn-line:focus {
+    color: #000;
+}
+
+.sf-btn-line::after,
+.sf-btn-line::before {
+    position: absolute;
+    content: "";
+    bottom: 0;
+    height: 1px;
+    background-color: #000;
+    transition: all 0.3s ease;
+}
+
+.sf-btn-line::after {
+    left: 0;
+    right: auto;
+    width: 100%;
+}
+
+.sf-btn-line::before {
+    left: auto;
+    right: 0;
+    width: 0%;
+}
+
+.sf-btn-line:hover::before {
+    right: auto;
+    left: 0;
+    width: 100%;
+    transition-delay: 0.3s;
+}
+
+.sf-btn-line:hover::after {
+    right: 0;
+    left: auto;
+    width: 0%;
+}
+
+.sf-cate {
+    display: grid;
+    place-items: center;
+    gap: 12px;
+}
+
+.sf-cate__image {
+    display: block;
+    width: 100%;
+    max-width: 160px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #F2F2F2;
+    isolation: isolate;
+}
+
+.sf-cate__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    transition: opacity 0.5s ease, transform 1.5s cubic-bezier(0, 0, 0.44, 1.18);
+}
+
+.sf-cate:hover .sf-cate__image img {
+    transform: scale(1.1);
+}
+
+.sf-cate__name {
+    display: flex;
+    gap: 2px;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    color: #1A1A1A;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.sf-cate__name:hover {
+    color: #1A1A1A;
+    text-decoration-color: currentColor;
+}
+
+.sf-cate__count {
+    font-size: 12px;
+    line-height: 12px;
+}
+
+.sf-line-pagination {
+    justify-content: center;
+    gap: 4px;
+    margin-top: 24px;
+}
+
+.sf-line-pagination:not(.swiper-pagination-lock) {
+    display: flex;
+}
+
+.sf-line-pagination.swiper-pagination-lock {
+    display: none;
+}
+
+.sf-line-pagination__bullet {
+    position: relative;
+    width: 24px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sf-line-pagination__bullet::before {
+    position: absolute;
+    content: "";
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 20px;
+    transform: translate(-50%, -50%);
+}
+
+.sf-line-pagination__bullet.is-active {
+    background: #000;
+}
+
+.sf-reveal {
+    opacity: 0;
+}
+
+.sf-reveal.is-visible {
+    animation-duration: 1s;
+    animation-fill-mode: both;
+    animation-name: sf-fade-in-up;
+}
+
+.sf-reveal--blur.is-visible {
+    animation-name: sf-fade-in-up-blur;
+}
+
+@keyframes sf-fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sf-fade-in-up-blur {
+    from {
+        filter: blur(16px);
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    to {
+        filter: blur(0);
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 992px) {
+    .sf-line-pagination__bullet {
+        width: 34px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .sf-btn-line {
+        line-height: 38px;
+    }
+
+    .sf-cate {
+        gap: 15px;
+    }
+
+    .sf-cate__image {
+        max-width: 180px;
+    }
+}
+
+@media (max-width: 1439px) {
+    .sf-cats {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+}
+
+@media (max-width: 991px) {
+    .sf-cats {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .sf-cats__heading {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 425px) {
+    .sf-cats {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sf-reveal,
+    .sf-reveal.is-visible {
+        opacity: 1;
+        animation: none;
+    }
+}
