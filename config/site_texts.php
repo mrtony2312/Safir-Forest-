@@ -23,6 +23,8 @@ return [
                 'bank.holder',
                 'bank.iban',
                 'bank.bic',
+                'bank.bank',
+                'bank.currency',
                 'bank.transfer_type',
             ],
         ],
@@ -40,6 +42,8 @@ return [
         'bank.holder' => ['label' => 'Nom du titulaire', 'type' => 'text'],
         'bank.iban' => ['label' => 'IBAN / numéro de compte', 'type' => 'text'],
         'bank.bic' => ['label' => 'BIC / SWIFT', 'type' => 'text'],
+        'bank.bank' => ['label' => 'Banque', 'type' => 'text'],
+        'bank.currency' => ['label' => 'Devise', 'type' => 'text'],
         'bank.transfer_type' => ['label' => 'Type de virement (ex. transfer bancar)', 'type' => 'text'],
     ],
 
@@ -49,6 +53,8 @@ return [
         'bank.holder' => '',
         'bank.iban' => '',
         'bank.bic' => '',
+        'bank.bank' => '',
+        'bank.currency' => '',
         'bank.transfer_type' => '',
     ],
 

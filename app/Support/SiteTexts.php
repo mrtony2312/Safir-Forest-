@@ -60,9 +60,21 @@ class SiteTexts
         return trim($html);
     }
 
+    /**
+     * @return list<string>
+     */
+    public static function accountKeys(): array
+    {
+        return array_values(array_filter(
+            array_keys(config('site_texts.fields', [])),
+            fn (string $key): bool => str_starts_with($key, 'bank.')
+                && ! in_array($key, ['bank.message_html', 'bank.show_on_confirmation'], true),
+        ));
+    }
+
     public static function hasBankDetails(?string $locale = null): bool
     {
-        foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.transfer_type'] as $key) {
+        foreach (static::accountKeys() as $key) {
             if (trim(static::text($key, $locale)) !== '') {
                 return true;
             }

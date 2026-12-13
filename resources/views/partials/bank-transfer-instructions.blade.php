@@ -13,21 +13,21 @@
 
 @if($showAccount && \App\Support\SiteTexts::hasBankDetails())
 	<dl class="ph-bank-details">
-		<div>
-			<dt>{{ __('Nome') }}</dt>
-			<dd>{{ \App\Support\SiteTexts::text('bank.holder') }}</dd>
-		</div>
-		<div>
-			<dt>IBAN</dt>
-			<dd class="ph-bank-details__value">{{ \App\Support\SiteTexts::text('bank.iban') }}</dd>
-		</div>
-		<div>
-			<dt>BIC</dt>
-			<dd class="ph-bank-details__value">{{ \App\Support\SiteTexts::text('bank.bic') }}</dd>
-		</div>
-		<div>
-			<dt>{{ __('Tipo di trasferimento') }}</dt>
-			<dd>{{ \App\Support\SiteTexts::text('bank.transfer_type') }}</dd>
-		</div>
+		@foreach ([
+			['label' => __('Nome'), 'key' => 'bank.holder'],
+			['label' => 'IBAN', 'key' => 'bank.iban', 'mono' => true],
+			['label' => __('Codice SWIFT'), 'key' => 'bank.bic', 'mono' => true],
+			['label' => __('Banca'), 'key' => 'bank.bank'],
+			['label' => __('Valuta'), 'key' => 'bank.currency'],
+			['label' => __('Tipo di trasferimento'), 'key' => 'bank.transfer_type'],
+		] as $row)
+			@php($value = trim(\App\Support\SiteTexts::text($row['key'])))
+			@if($value !== '')
+				<div>
+					<dt>{{ $row['label'] }}</dt>
+					<dd @class(['ph-bank-details__value' => ! empty($row['mono'])])>{{ $value }}</dd>
+				</div>
+			@endif
+		@endforeach
 	</dl>
 @endif

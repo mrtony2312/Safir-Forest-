@@ -125,7 +125,7 @@ class AdminContentController extends Controller
         SiteTexts::flush($data['locale']);
 
         $hasAccount = false;
-        foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.transfer_type'] as $key) {
+        foreach (SiteTexts::accountKeys() as $key) {
             if (trim(SiteTexts::text($key, $data['locale'])) !== '') {
                 $hasAccount = true;
                 break;
@@ -149,7 +149,7 @@ class AdminContentController extends Controller
         $locales = array_keys(config('site_texts.locales', []));
 
         foreach ($locales as $locale) {
-            foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.transfer_type'] as $key) {
+            foreach (SiteTexts::accountKeys() as $key) {
                 SiteText::query()->updateOrCreate(
                     ['locale' => $locale, 'key' => $key],
                     ['value' => ''],
