@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ShopController::class, 'home'])->name('home');
 Route::get('feed/google-merchant.xml', [MerchantFeedController::class, 'google'])->name('merchant.feed');
+Route::get('feed/{slug}.xml', [MerchantFeedController::class, 'category'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('merchant.category-feed');
 Route::get('sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('negozio', [ShopController::class, 'shop'])->name('shop');

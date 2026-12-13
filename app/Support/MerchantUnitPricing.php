@@ -19,6 +19,10 @@ class MerchantUnitPricing
             return null;
         }
 
+        if ($explicit = self::explicitMeasure($product)) {
+            return $explicit;
+        }
+
         $text = self::searchText($product);
 
         if ($kg = self::extractKilograms($text)) {
@@ -48,9 +52,31 @@ class MerchantUnitPricing
             'legna-da-ardere',
             'brichete-din-lemn',
             'bricchetti-di-legno',
+            'carbune-fara-fum',
         ];
 
         return in_array($slug, $fuelSlugs, true);
+    }
+
+    /**
+     * A measure stored on the product ("20kg", "28ct") wins over text parsing,
+     * which ignores single-bag weights of 20 kg or less.
+     *
+     * @return array{measure: string, base: string}|null
+     */
+    protected static function explicitMeasure(Product $product): ?array
+    {
+        $attributes = $product->getAttribute('attributes');
+        $measure = is_array($attributes) ? trim((string) ($attributes['unit_pricing_measure'] ?? '')) : '';
+
+        if (preg_match('/^(\d+(?:\.\d+)?)(kg|g|l|ml|cbm|ct)$/', $measure, $matches) !== 1) {
+            return null;
+        }
+
+        return [
+            'measure' => $measure,
+            'base' => '1'.$matches[2],
+        ];
     }
 
     protected static function searchText(Product $product): string

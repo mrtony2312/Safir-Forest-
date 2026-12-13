@@ -3,20 +3,53 @@
 namespace App\Support;
 
 use App\Models\Product;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
 class MerchantCatalog
 {
     /**
+     * Main feed listings, without the categories that have their own feed.
+     *
      * @return Collection<int, MerchantListing>
      */
     public function feedListings(): Collection
     {
+        $separateCategorySlugs = array_keys(config('merchant.category_feeds', []));
+
         $products = Product::query()
             ->with(['category', 'images'])
+            ->where(function (Builder $query) use ($separateCategorySlugs) {
+                $query->whereNull('category_id')
+                    ->orWhereDoesntHave('category', fn (Builder $category) => $category->whereIn('slug', $separateCategorySlugs));
+            })
             ->orderBy('id')
             ->get();
+
+        return $this->toListings($products);
+    }
+
+    /**
+     * @return Collection<int, MerchantListing>
+     */
+    public function categoryFeedListings(string $categorySlug): Collection
+    {
+        $products = Product::query()
+            ->with(['category', 'images'])
+            ->whereHas('category', fn (Builder $category) => $category->where('slug', $categorySlug))
+            ->orderBy('id')
+            ->get();
+
+        return $this->toListings($products);
+    }
+
+    /**
+     * @param  Collection<int, Product>  $products
+     * @return Collection<int, MerchantListing>
+     */
+    private function toListings(Collection $products): Collection
+    {
 
         return $products
             ->map(fn (Product $product) => new MerchantListing($product))

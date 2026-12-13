@@ -933,6 +933,29 @@
                 #3449ca
         }
 
+        #motta-mobile-navigation-bar.motta-mobile-navigation-bar {
+            background: #3449ca !important;
+            border-top-color: #3449ca !important;
+            color: #fff !important;
+        }
+
+        #motta-mobile-navigation-bar .motta-mobile-navigation-bar__icon,
+        #motta-mobile-navigation-bar .motta-mobile-navigation-bar__icon em,
+        #motta-mobile-navigation-bar .motta-mobile-navigation-bar__icon .motta-svg-icon {
+            color: #fff !important;
+            fill: #fff !important;
+        }
+
+        #motta-mobile-navigation-bar .motta-mobile-navigation-bar__icon svg,
+        #motta-mobile-navigation-bar .motta-mobile-navigation-bar__icon svg path {
+            fill: currentColor !important;
+        }
+
+        #motta-mobile-navigation-bar .counter {
+            background: #fff !important;
+            color: #3449ca !important;
+        }
+
         .single-product-extra-content {
             display: none !important;
         }

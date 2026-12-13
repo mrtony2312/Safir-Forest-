@@ -22,6 +22,10 @@
                 min-height: 460px;
             }
         }
+
+        .home-smokeless-coal .motta-heading a {
+            color: inherit;
+        }
     </style>
 
     <div id="site-content" class="site-content">
@@ -226,6 +230,35 @@
                 </div>
 
             </div>
+            @if ($smokelessCoalProducts->isNotEmpty())
+                <div class="elementor-element elementor-element-dc647f8 e-con e-atomic-element e-flexbox-base e-b8532f8 home-smokeless-coal">
+                    <div class="elementor-element elementor-element-44e50ea e-flex e-con-boxed e-con e-parent">
+                        <div class="e-con-inner">
+                            <div class="elementor-element elementor-element-341885a elementor-widget elementor-widget-motta-heading">
+                                <div class="elementor-widget-container">
+                                    <div class="motta-heading-elementor motta-heading__button-on">
+                                        <h4 class="motta-heading motta-heading--default">
+                                            <a href="{{ route('category', 'carbune-fara-fum') }}">{{ __('Cărbune fără fum') }}</a>
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="elementor-element elementor-element-d2686be elementor-widget elementor-widget-motta-product-grid">
+                                <div class="elementor-widget-container">
+                                    <div class="motta-product-grid ">
+                                        <ul
+                                            class="products product-card-layout-4 columns-4 mobile-col-2 mobile-featured-icons--load mobile-show-atc">
+                                            @foreach ($smokelessCoalProducts as $product)
+                                                <x-product-card-wc :product="$product" />
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
             <section
                 class="elementor-section elementor-top-section elementor-element elementor-element-254208ff elementor-section-boxed elementor-section-height-default elementor-section-height-default motta-responsive-column motta-tablet-column--default motta-responsive-column motta-mobile-column--default"
                 data-id="254208ff" data-element_type="section" data-e-type="section">

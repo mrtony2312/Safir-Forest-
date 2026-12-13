@@ -23,10 +23,11 @@ class ShopController extends Controller
         $pelletofenProducts = $byCategory('sobe-pe-peleti');
         $holzpelletsProducts = $byCategory('peleti-din-lemn');
         $brennholzProducts = $byCategory('lemn-de-foc');
+        $smokelessCoalProducts = $byCategory('carbune-fara-fum');
 
         return view('home', compact(
             'categories', 'featured',
-            'pelletofenProducts', 'holzpelletsProducts', 'brennholzProducts'
+            'pelletofenProducts', 'holzpelletsProducts', 'brennholzProducts', 'smokelessCoalProducts'
         ));
     }
 

@@ -89,6 +89,25 @@ return [
         'path' => 'feed/google-merchant.xml',
     ],
 
+    /**
+     * Categories published in their own feed (feed/{slug}.xml).
+     * Their products are excluded from the main google-merchant.xml feed.
+     */
+    'category_feeds' => [
+        'carbune-fara-fum' => [
+            'title' => 'Safir Forest – Cărbune fără fum',
+        ],
+    ],
+
+    /**
+     * Source data: database/data/smokeless-coal.json (prices in GBP).
+     * Rate = ECB reference EUR/RON ÷ EUR/GBP of 2026-12-11 (5.3491 ÷ 0.83505).
+     */
+    'smokeless_coal_import' => [
+        'data_file' => 'smokeless-coal.json',
+        'gbp_to_ron_rate' => 6.4057,
+    ],
+
     'shipping' => [
         'country' => 'RO',
         'service' => 'Livrare gratuită în România',
@@ -124,6 +143,7 @@ return [
         'lemn-de-foc' => '625',
         'bricchetti-di-legno' => '625',
         'brichete-din-lemn' => '625',
+        'carbune-fara-fum' => '625',
         'default' => '625',
     ],
 

@@ -4,19 +4,31 @@ namespace App\Http\Controllers;
 
 use App\Support\MerchantCatalog;
 use Illuminate\Http\Response;
+use Illuminate\Support\Collection;
 
 class MerchantFeedController extends Controller
 {
     public function google(MerchantCatalog $catalog): Response
     {
-        $items = $catalog->feedListings();
-        $shipping = $catalog->shipping();
+        return $this->renderFeed($catalog, $catalog->feedListings(), (string) config('merchant.feed.title'));
+    }
 
+    public function category(MerchantCatalog $catalog, string $slug): Response
+    {
+        $feed = config('merchant.category_feeds.'.$slug);
+
+        abort_if(! is_array($feed), 404);
+
+        return $this->renderFeed($catalog, $catalog->categoryFeedListings($slug), (string) $feed['title']);
+    }
+
+    private function renderFeed(MerchantCatalog $catalog, Collection $items, string $feedTitle): Response
+    {
         $xml = view('feeds.google-merchant', [
             'items' => $items,
-            'shipping' => $shipping,
+            'shipping' => $catalog->shipping(),
             'updated' => now()->toAtomString(),
-            'feedTitle' => config('merchant.feed.title'),
+            'feedTitle' => $feedTitle,
             'feedDescription' => $catalog->purchaseTermsHtml(),
         ])->render();
 

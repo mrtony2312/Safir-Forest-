@@ -33,6 +33,31 @@ class PageController extends Controller
             );
         }
 
+        if (! empty($page['legal'])) {
+            return view('legal-page', [
+                'page' => $page,
+                'tableOfContents' => $this->tableOfContents($page['content']),
+                'legalPages' => collect($this->pages())
+                    ->filter(fn (array $legalPage) => ! empty($legalPage['legal']))
+                    ->map(fn (array $legalPage) => ['slug' => $legalPage['slug'], 'title' => $legalPage['title']])
+                    ->values()
+                    ->all(),
+            ]);
+        }
+
         return view('page', ['page' => $page]);
+    }
+
+    /**
+     * @return list<array{id: string, title: string}>
+     */
+    protected function tableOfContents(string $content): array
+    {
+        preg_match_all('/<h2 id="([^"]+)">(.*?)<\/h2>/su', $content, $matches, PREG_SET_ORDER);
+
+        return array_map(fn (array $match) => [
+            'id' => $match[1],
+            'title' => html_entity_decode(strip_tags($match[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+        ], $matches);
     }
 }
