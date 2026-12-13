@@ -91,7 +91,13 @@ class SmokelessCoalCategoryFeedTest extends TestCase
             ->assertOk()
             ->assertSee('home-smokeless-coal', false)
             ->assertSee(route('category', 'carbune-fara-fum'), false)
-            ->assertSee('cărbune fără fum – sac 20 kg');
+            ->assertSee('cărbune fără fum – sac 20 kg')
+            ->assertSeeInOrder([
+                'class="elementor-element elementor-element-dc647f8 e-con e-atomic-element e-flexbox-base e-b8532f8 home-smokeless-coal"',
+                'data-id="880fdb5"',
+                'data-id="1c7f45d"',
+                'data-id="dc647f8"',
+            ], false);
     }
 
     public function test_unknown_category_feed_returns_not_found(): void

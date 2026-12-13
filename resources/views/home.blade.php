@@ -115,6 +115,69 @@
                     </div>
                 </div>
             </section>
+            @if ($smokelessCoalProducts->isNotEmpty())
+                <div class="elementor-element elementor-element-dc647f8 e-con e-atomic-element e-flexbox-base e-b8532f8 home-smokeless-coal">
+                    <div class="elementor-element elementor-element-44e50ea e-flex e-con-boxed e-con e-parent">
+                        <div class="e-con-inner">
+                            <div class="elementor-element elementor-element-341885a elementor-widget elementor-widget-motta-heading">
+                                <div class="elementor-widget-container">
+                                    <div class="motta-heading-elementor motta-heading__button-on">
+                                        <h4 class="motta-heading motta-heading--default">
+                                            <a href="{{ route('category', 'carbune-fara-fum') }}">{{ __('Cărbune fără fum') }}</a>
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="elementor-element elementor-element-d2686be elementor-widget elementor-widget-motta-product-grid">
+                                <div class="elementor-widget-container">
+                                    <div class="motta-product-grid ">
+                                        <ul
+                                            class="products product-card-layout-4 columns-4 mobile-col-2 mobile-featured-icons--load mobile-show-atc">
+                                            @foreach ($smokelessCoalProducts as $product)
+                                                <x-product-card-wc :product="$product" />
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+            <div class="elementor-element elementor-element-880fdb5 e-con e-atomic-element e-flexbox-base e-98ce3fa "
+                data-id="880fdb5" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="880fdb5">
+                <div class="elementor-element elementor-element-428c552 e-flex e-con-boxed e-con e-parent"
+                    data-id="428c552" data-element_type="container" data-e-type="container">
+                    <div class="e-con-inner">
+                        <div class="elementor-element elementor-element-e89c6b5 elementor-widget elementor-widget-motta-heading"
+                            data-id="e89c6b5" data-element_type="widget" data-e-type="widget"
+                            data-widget_type="motta-heading.default">
+                            <div class="elementor-widget-container">
+                                <div class="motta-heading-elementor motta-heading__button-on">
+                                    <h4 class="motta-heading motta-heading--default">
+                                        {{ __('Pellet di legno') }} </h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="elementor-element elementor-element-26b8bfa elementor-widget elementor-widget-motta-product-grid"
+                            data-id="26b8bfa" data-element_type="widget" data-e-type="widget"
+                            data-settings="{&quot;limit&quot;:20,&quot;product_cat&quot;:&quot;pellet-di-legno&quot;,&quot;columns&quot;:&quot;4&quot;,&quot;products&quot;:&quot;recent&quot;,&quot;product_outofstock&quot;:&quot;yes&quot;}"
+                            data-widget_type="motta-product-grid.default">
+                            <div class="elementor-widget-container">
+                                <div class="motta-product-grid ">
+                                    <ul
+                                        class="products product-card-layout-4 columns-4 mobile-col-2 mobile-featured-icons--load mobile-show-atc">
+                                        @foreach ($holzpelletsProducts as $product)
+                                            <x-product-card-wc :product="$product" />
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
             <section
                 class="elementor-section elementor-top-section elementor-element elementor-element-1c7f45d elementor-section-boxed elementor-section-height-default elementor-section-height-default motta-responsive-column motta-tablet-column--default motta-responsive-column motta-mobile-column--default"
                 data-id="1c7f45d" data-element_type="section" data-e-type="section">
@@ -162,40 +225,6 @@
                     </div>
                 </div>
             </section>
-            <div class="elementor-element elementor-element-880fdb5 e-con e-atomic-element e-flexbox-base e-98ce3fa "
-                data-id="880fdb5" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="880fdb5">
-                <div class="elementor-element elementor-element-428c552 e-flex e-con-boxed e-con e-parent"
-                    data-id="428c552" data-element_type="container" data-e-type="container">
-                    <div class="e-con-inner">
-                        <div class="elementor-element elementor-element-e89c6b5 elementor-widget elementor-widget-motta-heading"
-                            data-id="e89c6b5" data-element_type="widget" data-e-type="widget"
-                            data-widget_type="motta-heading.default">
-                            <div class="elementor-widget-container">
-                                <div class="motta-heading-elementor motta-heading__button-on">
-                                    <h4 class="motta-heading motta-heading--default">
-                                        {{ __('Pellet di legno') }} </h4>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="elementor-element elementor-element-26b8bfa elementor-widget elementor-widget-motta-product-grid"
-                            data-id="26b8bfa" data-element_type="widget" data-e-type="widget"
-                            data-settings="{&quot;limit&quot;:20,&quot;product_cat&quot;:&quot;pellet-di-legno&quot;,&quot;columns&quot;:&quot;4&quot;,&quot;products&quot;:&quot;recent&quot;,&quot;product_outofstock&quot;:&quot;yes&quot;}"
-                            data-widget_type="motta-product-grid.default">
-                            <div class="elementor-widget-container">
-                                <div class="motta-product-grid ">
-                                    <ul
-                                        class="products product-card-layout-4 columns-4 mobile-col-2 mobile-featured-icons--load mobile-show-atc">
-                                        @foreach ($holzpelletsProducts as $product)
-                                            <x-product-card-wc :product="$product" />
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
             <div class="elementor-element elementor-element-dc647f8 e-con e-atomic-element e-flexbox-base e-b8532f8 "
                 data-id="dc647f8" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="dc647f8">
                 <div class="elementor-element elementor-element-44e50ea e-flex e-con-boxed e-con e-parent"
@@ -230,35 +259,6 @@
                 </div>
 
             </div>
-            @if ($smokelessCoalProducts->isNotEmpty())
-                <div class="elementor-element elementor-element-dc647f8 e-con e-atomic-element e-flexbox-base e-b8532f8 home-smokeless-coal">
-                    <div class="elementor-element elementor-element-44e50ea e-flex e-con-boxed e-con e-parent">
-                        <div class="e-con-inner">
-                            <div class="elementor-element elementor-element-341885a elementor-widget elementor-widget-motta-heading">
-                                <div class="elementor-widget-container">
-                                    <div class="motta-heading-elementor motta-heading__button-on">
-                                        <h4 class="motta-heading motta-heading--default">
-                                            <a href="{{ route('category', 'carbune-fara-fum') }}">{{ __('Cărbune fără fum') }}</a>
-                                        </h4>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="elementor-element elementor-element-d2686be elementor-widget elementor-widget-motta-product-grid">
-                                <div class="elementor-widget-container">
-                                    <div class="motta-product-grid ">
-                                        <ul
-                                            class="products product-card-layout-4 columns-4 mobile-col-2 mobile-featured-icons--load mobile-show-atc">
-                                            @foreach ($smokelessCoalProducts as $product)
-                                                <x-product-card-wc :product="$product" />
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endif
             <section
                 class="elementor-section elementor-top-section elementor-element elementor-element-254208ff elementor-section-boxed elementor-section-height-default elementor-section-height-default motta-responsive-column motta-tablet-column--default motta-responsive-column motta-mobile-column--default"
                 data-id="254208ff" data-element_type="section" data-e-type="section">
