@@ -42,12 +42,7 @@
         <div class="sf-foot__bottom">
             <p>© {{ date('Y') }} SAFIR FOREST TRANS SRL</p>
             <div class="rizzo-payment-logos">
-                <img src="{{ asset('images/payments/visa.png') }}" alt="Visa">
-                <img src="{{ asset('images/payments/mastercard.png') }}" alt="Mastercard">
-                <img src="{{ asset('images/payments/paypal.svg') }}" alt="PayPal">
-                <img src="{{ asset('images/payments/satispay.webp') }}" alt="Satispay">
-                <img src="{{ asset('images/payments/scalapay.png') }}" alt="Scalapay">
-                <img src="{{ asset('images/payments/klarna.png') }}" alt="Klarna">
+                <span class="sf-foot__pay">Transfer bancar</span>
             </div>
         </div>
     </div>
@@ -63,7 +58,7 @@
     .sf-foot a:hover { text-decoration: underline; }
     .sf-foot__bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); }
     .sf-foot .rizzo-payment-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .sf-foot .rizzo-payment-logos img { height: 22px; width: auto; background: #fff; border-radius: 4px; padding: 3px 6px; }
+    .sf-foot__pay { display: inline-block; background: #fff; color: #0e0037; border-radius: 4px; padding: 4px 8px; font-size: 12px; font-weight: 700; }
     @media (max-width: 900px) {
         .sf-foot__panel { padding: 28px 18px 16px; }
         .sf-foot__grid { grid-template-columns: 1fr 1fr; }

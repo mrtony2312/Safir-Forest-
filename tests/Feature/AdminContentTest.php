@@ -46,6 +46,9 @@ class AdminContentTest extends TestCase
                 ['key' => 'bank.message_html', 'value' => '<script>alert(1)</script><p>Pagamento personalizzato.</p>'],
                 ['key' => 'bank.holder', 'value' => 'Nuovo Titolare'],
                 ['key' => 'bank.iban', 'value' => 'RO49AAAA1B31007593840000'],
+                ['key' => 'bank.bic', 'value' => 'UGBIROBU'],
+                ['key' => 'bank.bank', 'value' => 'Garanti BBVA'],
+                ['key' => 'bank.currency', 'value' => 'RON'],
             ],
         ])->assertRedirect(route('admin.edit', ['locale' => 'it']));
 
@@ -59,6 +62,12 @@ class AdminContentTest extends TestCase
             ->assertDontSee('alert(1)', false)
             ->assertSee('Nuovo Titolare', false)
             ->assertSee('RO49AAAA1B31007593840000', false)
+            ->assertSee('Cod SWIFT', false)
+            ->assertSee('UGBIROBU', false)
+            ->assertSee('Bancă', false)
+            ->assertSee('Garanti BBVA', false)
+            ->assertSee('Monedă', false)
+            ->assertSee('RON', false)
             ->assertSee('Cum faci transferul bancar', false)
             ->assertDontSee('IT09Q3608105138217896017932', false);
 
@@ -80,8 +89,9 @@ class AdminContentTest extends TestCase
             ->assertSee('Nuovo Titolare', false);
 
         $mail = (new OrderConfirmation($order->fresh()))->render();
-        $this->assertStringContainsString('Nuovo Titolare', $mail);
-        $this->assertStringContainsString('Pagamento personalizzato.', $mail);
+        $this->assertStringContainsString('RO49AAAA1B31007593840000', $mail);
+        $this->assertStringContainsString(route('checkout.success', $order), $mail);
+        $this->assertStringNotContainsString('Nuovo Titolare', $mail);
     }
 
     public function test_admin_can_remove_the_bank_details_from_every_page(): void

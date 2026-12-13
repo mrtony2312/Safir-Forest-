@@ -13,6 +13,11 @@ if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php'))
 // Register the Composer autoloader...
 require __DIR__.'/../vendor/autoload.php';
 
+$sidekickFunctions = __DIR__.'/../vendor/orchestra/sidekick/src/functions.php';
+if (is_file($sidekickFunctions)) {
+    require_once $sidekickFunctions;
+}
+
 // Bootstrap Laravel and handle the request...
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';

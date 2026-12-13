@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Order;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Route::bind('order', function (string $value): Order {
+            if (request()->is('admin/*')) {
+                return Order::query()->whereKey($value)->firstOrFail();
+            }
+
+            return Order::query()->where('public_token', $value)->firstOrFail();
+        });
     }
 }

@@ -18,14 +18,14 @@ class PaymentProofReceived extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: __('Abbiamo ricevuto la prova di pagamento dell’ordine #:reference', ['reference' => $this->order->reference]),
+            subject: __('Documento ricevuto per la comanda #:reference — Safir Forest', ['reference' => $this->order->reference]),
         );
     }
 
     public function content(): Content
     {
         return new Content(
-            markdown: 'emails.payment-proof-received',
+            view: 'emails.payment-proof-received',
         );
     }
 }

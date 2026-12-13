@@ -47,6 +47,7 @@
 							<td>{{ $order->created_at->format('d.m.Y') }}</td>
 							<td>{{ $order->statusLabel() }}</td>
 							<td>{{ number_format($order->total, 2) }} lei&nbsp;</td>
+							<td>@if($order->acceptsPaymentProof())<a href="{{ route('checkout.success', $order) }}">{{ __('Pagina di pagamento') }}</a>@endif</td>
 						</tr>
 					@endforeach
 				</tbody>

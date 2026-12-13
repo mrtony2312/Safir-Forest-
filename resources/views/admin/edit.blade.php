@@ -12,6 +12,7 @@
 			<p class="admin-lead">Modifiez ou remplacez le compte affiché après la commande. Seul l’administrateur peut ouvrir cette page.</p>
 		</div>
 		<div class="admin-toolbar__actions">
+			<a class="admin-button admin-button--quiet" href="{{ route('admin.orders.index') }}">Commandes</a>
 			<button type="submit" class="admin-button">Enregistrer</button>
 			<button type="submit" class="admin-button admin-button--quiet" form="admin-logout">Quitter</button>
 		</div>

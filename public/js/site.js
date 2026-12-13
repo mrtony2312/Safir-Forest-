@@ -539,7 +539,7 @@
         checkoutForm.dataset.submitting = '1';
         checkoutForm.querySelectorAll('[data-checkout-submit]').forEach(function (btn) {
             btn.disabled = true;
-            btn.textContent = 'Invio in corso…';
+            btn.textContent = btn.getAttribute('data-busy') || 'Se trimite…';
         });
     });
 

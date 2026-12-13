@@ -18,14 +18,14 @@ class OrderConfirmation extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Il tuo ordine #'.$this->order->reference.' su Safir Forest',
+            subject: __('Pagamento in attesa – comanda #:reference', ['reference' => $this->order->reference]),
         );
     }
 
     public function content(): Content
     {
         return new Content(
-            markdown: 'emails.order-confirmation',
+            view: 'emails.order-confirmation',
         );
     }
 }

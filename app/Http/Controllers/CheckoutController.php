@@ -2,19 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\NewOrderAdminNotification;
-use App\Mail\OrderConfirmation;
+use App\Enums\OrderStatus;
 use App\Mail\PaymentProofReceived;
 use App\Mail\PaymentProofSubmitted;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\PaymentProof;
 use App\Models\Product;
+use App\Support\OrderNotifier;
+use App\Support\OrderWorkflow;
+use App\Support\PaymentProofStorage;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -37,12 +42,23 @@ class CheckoutController extends Controller
         }
 
         $total = $this->cartTotal($cart, $products);
+        $checkoutToken = $this->checkoutToken();
 
-        return view('checkout', compact('cart', 'products', 'total'));
+        return view('checkout', compact('cart', 'products', 'total', 'checkoutToken'));
     }
 
     public function store(Request $request): RedirectResponse
     {
+        $checkoutToken = (string) $request->input('checkout_token', '');
+        if ($checkoutToken !== '') {
+            $existing = Order::query()->where('checkout_token', $checkoutToken)->first();
+            if ($existing) {
+                session()->forget(['cart', 'checkout_token']);
+
+                return redirect()->route('checkout.success', $existing);
+            }
+        }
+
         $cart = session('cart', []);
 
         if (empty($cart)) {
@@ -66,6 +82,7 @@ class CheckoutController extends Controller
             'payment_method' => ['required', Rule::in(['bonifico'])],
             'add_note' => ['nullable'],
             'notes' => ['nullable', 'string', 'max:1000'],
+            'checkout_token' => ['required', 'string', 'min:20', 'max:64'],
         ]);
 
         $products = Product::query()->whereIn('id', array_keys($cart))->get()->keyBy('id');
@@ -105,7 +122,8 @@ class CheckoutController extends Controller
                     'notes' => ! empty($data['add_note']) ? ($data['notes'] ?? null) : null,
                     'payment_method' => $data['payment_method'],
                     'total' => $total,
-                    'status' => 'pending',
+                    'status' => OrderStatus::PendingPayment->value,
+                    'checkout_token' => $data['checkout_token'],
                 ]);
 
                 foreach ($cart as $productId => $qty) {
@@ -123,8 +141,24 @@ class CheckoutController extends Controller
                     ]);
                 }
 
+                $order->statusHistories()->create([
+                    'from_status' => null,
+                    'to_status' => OrderStatus::PendingPayment->value,
+                    'user_id' => Auth::id(),
+                    'reason' => 'Commande créée.',
+                ]);
+
                 return $order;
             });
+        } catch (UniqueConstraintViolationException) {
+            $existing = Order::query()->where('checkout_token', $data['checkout_token'])->first();
+            if ($existing) {
+                session()->forget(['cart', 'checkout_token']);
+
+                return redirect()->route('checkout.success', $existing);
+            }
+
+            return back()->withInput()->with('error', __('Impossibile completare l’ordine. Riprova tra poco.'));
         } catch (\Throwable $e) {
             report($e);
 
@@ -132,24 +166,18 @@ class CheckoutController extends Controller
         }
 
         $order->load('items');
-        session()->forget('cart');
+        session()->forget(['cart', 'checkout_token']);
 
         $orderId = $order->id;
-        dispatch(function () use ($orderId) {
-            $order = Order::query()->with('items')->find($orderId);
-            if (! $order) {
+        dispatch(function () use ($orderId): void {
+            $placed = Order::query()->with('items')->find($orderId);
+            if (! $placed) {
                 return;
             }
 
-            try {
-                $adminAddress = config('mail.admin_address');
-                if ($adminAddress) {
-                    Mail::to($adminAddress)->send(new NewOrderAdminNotification($order));
-                }
-                Mail::to($order->email)->send(new OrderConfirmation($order));
-            } catch (\Throwable $e) {
-                report($e);
-            }
+            $notifier = app(OrderNotifier::class);
+            $notifier->sendOrderReceived($placed);
+            $notifier->sendAdminAlert($placed);
         })->afterResponse();
 
         return redirect()->route('checkout.success', $order);
@@ -162,14 +190,32 @@ class CheckoutController extends Controller
         return view('checkout-success', compact('order'));
     }
 
+    public function thanks(Order $order): View
+    {
+        $order->load('items');
+
+        return view('checkout-thanks', compact('order'));
+    }
+
     public function submitProof(Request $request, Order $order): RedirectResponse
     {
         if (! $order->isBankTransfer()) {
             abort(404);
         }
 
+        if (! $order->acceptsPaymentProof()) {
+            return redirect()
+                ->route('checkout.success', $order)
+                ->withErrors([
+                    'proof' => __('La prova non può essere inviata per questa comanda.'),
+                ]);
+        }
+
         $data = $request->validate([
-            'proof' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,webp', 'max:5120'],
+            'proof' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,heic,pdf', 'max:5120'],
+        ], [
+            'proof.mimes' => __('La prova deve essere una foto (JPG, PNG, WEBP, HEIC) o un documento PDF.'),
+            'proof.max' => __('La prova non può superare 5 MB.'),
         ]);
 
         $adminAddress = config('mail.admin_address');
@@ -181,25 +227,22 @@ class CheckoutController extends Controller
                 ]);
         }
 
-        $file = $data['proof'];
-        $storedPath = $file->store('payment-proofs', 'local');
-        if (! is_string($storedPath) || $storedPath === '') {
-            return redirect()
-                ->route('checkout.success', $order)
-                ->withErrors([
-                    'proof' => __('La prova non può essere inviata al momento. Riprova più tardi.'),
-                ]);
-        }
-
-        $originalName = basename(str_replace('\\', '/', (string) $file->getClientOriginalName()));
-        if ($originalName === '' || $originalName === '.' || $originalName === '..') {
-            $originalName = 'dovada.'.$file->getClientOriginalExtension();
-        }
+        $stored = app(PaymentProofStorage::class)->store($data['proof']);
 
         try {
-            Mail::to($adminAddress)->send(new PaymentProofSubmitted($order, $storedPath, $originalName));
-            Mail::to($order->email)->send(new PaymentProofReceived($order));
+            DB::transaction(function () use ($order, $stored): void {
+                PaymentProof::query()->create([
+                    'order_id' => $order->id,
+                    'path' => $stored['path'],
+                    'original_name' => $stored['original_name'],
+                    'mime' => $stored['mime'],
+                    'size' => $stored['size'],
+                ]);
+                $order->forceFill(['proof_uploaded_at' => now()])->save();
+                app(OrderWorkflow::class)->markProofSubmitted($order->fresh() ?? $order);
+            });
         } catch (\Throwable $e) {
+            app(PaymentProofStorage::class)->delete($stored['path']);
             report($e);
 
             return redirect()
@@ -209,7 +252,27 @@ class CheckoutController extends Controller
                 ]);
         }
 
+        $order->refresh()->load('items');
+
+        try {
+            Mail::to($adminAddress)->send(new PaymentProofSubmitted($order, $stored['path'], $stored['original_name']));
+            Mail::to($order->email)->send(new PaymentProofReceived($order));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
         return redirect()->route('checkout.success', $order)->with('proof_sent', true);
+    }
+
+    private function checkoutToken(): string
+    {
+        $token = session('checkout_token');
+        if (! is_string($token) || strlen($token) < 20) {
+            $token = Str::random(40);
+            session(['checkout_token' => $token]);
+        }
+
+        return $token;
     }
 
     /**

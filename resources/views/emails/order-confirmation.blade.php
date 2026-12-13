@@ -1,49 +1,14 @@
-<x-mail::message>
-# {{ __('Grazie per il tuo ordine, :name!', ['name' => $order->first_name ?: $order->name]) }}
+@extends('emails.soft')
 
-{{ __('Il tuo ordine **#:reference** è stato registrato con successo e verrà ora elaborato.', ['reference' => $order->reference]) }}
+@section('preheader')
+{{ __('Pagamento in attesa – comanda #:reference', ['reference' => $order->reference]) }}
+@endsection
 
-@if($order->isBankTransfer())
-**{{ __('Bonifico anticipato') }}**
-
-{{ \App\Support\SiteTexts::plain('bank.message_html') }}
-
-@if(\App\Support\SiteTexts::hasBankDetails())
-**{{ __('Nome:') }}** {{ \App\Support\SiteTexts::text('bank.holder') }}  
-**IBAN:** {{ \App\Support\SiteTexts::text('bank.iban') }}  
-**BIC:** {{ \App\Support\SiteTexts::text('bank.bic') }}  
-**{{ __('Tipo di trasferimento:') }}** {{ \App\Support\SiteTexts::text('bank.transfer_type') }}
-@endif
-@endif
-
-## {{ __('Riepilogo ordine') }}
-
-<x-mail::table>
-| {{ __('Prodotto') }} | {{ __('Quantità') }} | {{ __('Prezzo') }} |
-| :------ | :---: | ----: |
-@foreach($order->items as $item)
-| {{ $item->product_name }} | {{ $item->quantity }} | {{ number_format((float) $item->unit_price, 2, ',', '.') }} lei |
-@endforeach
-| **{{ __('Totale') }}** |  | **{{ number_format((float) $order->total, 2, ',', '.') }} lei** |
-</x-mail::table>
-
-<x-mail::panel>
-**{{ __('Indirizzo di consegna') }}**<br>
-{{ $order->name }}<br>
-{{ $order->address }}@if($order->address_2), {{ $order->address_2 }}@endif<br>
-{{ $order->postal_code }} {{ $order->city }}@if($order->provinceName()), {{ $order->provinceName() }}@endif<br>
-{{ $order->countryName() }}<br>
-@if($order->phone)
-{{ __('Tel.:') }} {{ $order->phone }}
-@endif
-</x-mail::panel>
-
-<x-mail::button :url="route('tracking-order', ['order_id' => $order->reference, 'email' => $order->email])" color="primary">
-{{ __('Traccia ordine') }}
-</x-mail::button>
-
-{{ __('Per domande sul tuo ordine scrivici in qualsiasi momento a :email.', ['email' => config('mail.admin_address')]) }}
-
-{{ __('Cordiali saluti,') }}<br>
-{{ __('Il team Safir Forest') }}
-</x-mail::message>
+@section('content')
+	<p style="margin:0 0 8px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#8a847b;">{{ __('Pagamento in attesa') }}</p>
+	<h1 style="margin:0 0 16px;font-family:Georgia,'Iowan Old Style',Palatino,serif;font-size:28px;line-height:1.25;font-weight:normal;color:#243128;">{{ __('Ciao :name,', ['name' => $order->first_name ?: $order->name]) }}</h1>
+	<p style="margin:0 0 24px;">{{ __('Non abbiamo ancora ricevuto la prova di pagamento della comanda #:reference.', ['reference' => $order->reference]) }}</p>
+	@include('emails.partials.bank-box')
+	<p style="margin:0 0 16px;">{{ __('Invia la prova di pagamento da questa pagina.') }}</p>
+	<a href="{{ route('checkout.success', $order) }}" style="display:inline-block;padding:14px 22px;background:#243128;color:#ffffff;text-decoration:none;border-radius:999px;font-size:15px;">{{ __('Apri la pagina di pagamento') }}</a>
+@endsection

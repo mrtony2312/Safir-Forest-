@@ -121,9 +121,9 @@ class MerchantCatalog
         return trim(implode(' ', [
             $currencyNote,
             $shippingLine,
-            'Pregătirea comenzii: '.$handling.'.',
-            'Expediere: '.$transit.'.',
-            'Timp total de livrare: '.$total.'.',
+            'Pregătirea comenzii, după confirmarea plății: '.$handling.'.',
+            'Transport: '.$transit.'.',
+            'Timp total orientativ, după confirmarea plății: '.$total.'.',
             $returnFees,
         ]));
     }

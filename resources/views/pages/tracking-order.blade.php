@@ -42,7 +42,7 @@
 						<p>{{ __('E-mail:') }} {{ $order->email }}</p>
 						<p>{{ __('Data:') }} {{ $order->created_at?->format('d.m.Y H:i') }}</p>
 						<p>{{ __('Totale:') }} lei {{ number_format((float) $order->total, 2) }}</p>
-						@if($order->isBankTransfer() && $order->status === 'pending')
+						@if($order->isBankTransfer() && $order->acceptsPaymentProof())
 							<div class="ph-order-received__instructions">
 								@include('partials.bank-transfer-instructions')
 							</div>

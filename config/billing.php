@@ -12,11 +12,24 @@ return [
     ],
 
     'statuses' => [
-        'pending' => 'In attesa',
-        'processing' => 'In elaborazione',
-        'completed' => 'Completato',
-        'cancelled' => 'Annullato',
+        'pending_payment' => 'În așteptarea plății',
+        'payment_proof_submitted' => 'Dovadă de plată trimisă',
+        'payment_verification' => 'Verificare plată',
+        'paid' => 'Plătită',
+        'processing' => 'În pregătire',
+        'shipped' => 'Expediată',
+        'delivered' => 'Livrată',
+        'cancelled' => 'Anulată',
+        'pending' => 'În așteptarea plății',
+        'completed' => 'Livrată',
     ],
+
+    'payment_deadline_days' => 7,
+
+    'payment_warning_days' => 5,
+
+    // Les commandes créées avant cette heure ne reçoivent pas les relances automatiques.
+    'payment_automation_starts_at' => '2026-12-13 18:00:00',
 
     'provinces' => [
         'AB' => 'Alba',

@@ -7,7 +7,9 @@
 **{{ __('Cliente:') }}** {{ $order->name }} ([{{ $order->email }}](mailto:{{ $order->email }}))  
 **{{ __('Telefono:') }}** {{ $order->phone ?: '—' }}  
 **{{ __('Numero ordine:') }}** {{ $order->reference }}  
-**{{ __('Importo da trasferire') }}:** {{ number_format((float) $order->total, 2, ',', '.') }} lei
+**{{ __('Riferimento obbligatorio del bonifico') }}:** {{ $order->reference }}  
+**{{ __('Importo da trasferire') }}:** {{ number_format((float) $order->total, 2, ',', '.') }} RON  
+**{{ __('Data invio:') }}** {{ now()->timezone('Europe/Bucharest')->format('d.m.Y H:i') }}
 </x-mail::panel>
 
 {{ __('Cordiali saluti,') }}<br>

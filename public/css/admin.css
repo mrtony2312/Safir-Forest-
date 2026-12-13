@@ -137,6 +137,7 @@ h2 {
 }
 
 .admin-button {
+	text-decoration: none;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -162,6 +163,15 @@ h2 {
 .admin-button--danger {
 	background: #9d1c1c;
 }
+
+.admin-filters { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 8px 0 18px; }
+.admin-filters a { color: #3449ca; font-weight: 700; text-decoration: none; }
+.admin-filters a.is-active { text-decoration: underline; }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th, .admin-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e4e8ee; vertical-align: top; }
+.admin-table a { color: #3449ca; font-weight: 700; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+.admin-actions form { display: flex; gap: 8px; align-items: center; }
 
 .admin-alert {
 	border-radius: 8px;

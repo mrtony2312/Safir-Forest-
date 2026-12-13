@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminContentController;
+use App\Http\Controllers\AdminOrderController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -31,8 +32,11 @@ Route::post('carrello/update/{product}', [CartController::class, 'update'])->nam
 Route::delete('carrello/remove/{product}', [CartController::class, 'remove'])->name('cart.remove');
 
 Route::get('cassa', [CheckoutController::class, 'index'])->name('checkout');
-Route::post('cassa', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::post('cassa', [CheckoutController::class, 'store'])
+    ->middleware('throttle:8,1')
+    ->name('checkout.store');
 Route::get('ordine-confermato/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+Route::get('ordine-confermato/{order}/confirmare', [CheckoutController::class, 'thanks'])->name('checkout.thanks');
 Route::post('ordine-confermato/{order}/dovada', [CheckoutController::class, 'submitProof'])
     ->middleware('throttle:5,1')
     ->name('checkout.proof');
@@ -54,6 +58,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('login', [AdminContentController::class, 'showLogin'])->name('login');
     Route::post('login', [AdminContentController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
     Route::middleware('admin')->group(function () {
+        Route::get('commandes', [AdminOrderController::class, 'index'])->name('orders.index');
+        Route::get('commandes/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+        Route::get('commandes/{order}/preuves/{proof}', [AdminOrderController::class, 'downloadProof'])->name('orders.proofs.download');
+        Route::post('commandes/{order}/paiement', [AdminOrderController::class, 'confirmPayment'])->name('orders.payment.confirm');
+        Route::post('commandes/{order}/preuve/refuser', [AdminOrderController::class, 'rejectProof'])->name('orders.proofs.reject');
+        Route::post('commandes/{order}/verification', [AdminOrderController::class, 'verify'])->name('orders.verify');
+        Route::post('commandes/{order}/statut', [AdminOrderController::class, 'advance'])->name('orders.advance');
+        Route::post('commandes/{order}/annuler', [AdminOrderController::class, 'cancel'])->name('orders.cancel');
+        Route::post('commandes/{order}/note', [AdminOrderController::class, 'note'])->name('orders.note');
         Route::get('/', [AdminContentController::class, 'edit'])->name('edit');
         Route::post('/', [AdminContentController::class, 'update'])->name('update');
         Route::delete('rib', [AdminContentController::class, 'destroyBankDetails'])->name('bank.destroy');

@@ -28,7 +28,7 @@ class OrderFactory extends Factory
             'country' => 'IT',
             'state' => 'MI',
             'total' => fake()->randomFloat(2, 50, 800),
-            'status' => 'pending',
+            'status' => 'pending_payment',
             'payment_method' => 'bonifico',
         ];
     }
