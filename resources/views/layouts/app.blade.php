@@ -608,8 +608,8 @@
         .site-header__mobile .header-logo>a img,
         .site-header__mobile .header-logo>a svg {
             width: auto;
-            height: 72px;
-            max-width: min(200px, 50vw);
+            height: 52px;
+            max-width: min(150px, 40vw);
         }
 
         .site-header__mobile .header-mobile-main,
@@ -625,7 +625,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 100px;
+            min-height: 76px;
         }
 
         .site-header__mobile .header-mobile-main .header-left-items,
